@@ -136,6 +136,7 @@ const _headerAlign = computed(() => headerAlign ?? config.value?.headerAlign)
   >
     <XTableColumn
       v-for="column of columns"
+      :key="column.columnKey"
       v-bind="{
         align: _align,
         headerAlign: _headerAlign,

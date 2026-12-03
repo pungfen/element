@@ -4,6 +4,7 @@ import Tailwindcss from '@tailwindcss/vite'
 import VueJsx from '@vitejs/plugin-vue'
 import Vue from '@vitejs/plugin-vue-jsx'
 import { fileURLToPath, URL } from 'node:url'
+import AutoImport from 'unplugin-auto-import/vite'
 import Dts from 'unplugin-dts/vite'
 import { defineConfig } from 'vite'
 
@@ -26,7 +27,13 @@ export default defineConfig(({ mode }) => ({
     },
     sourcemap: mode === 'staging',
   },
-  plugins: [Vue(), VueJsx(), Dts({ entryRoot: 'src', tsconfigPath: './tsconfig.src.json' }), Tailwindcss()],
+  plugins: [
+    Vue(),
+    VueJsx(),
+    Tailwindcss(),
+    Dts({ entryRoot: 'src', tsconfigPath: './tsconfig.src.json' }),
+    AutoImport({ dirs: ['./src/composables', './src/constants'], imports: ['@vueuse/core', 'vue'] }),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

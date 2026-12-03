@@ -3,7 +3,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "eslint.validate": ["javascript", "typescript", "typescriptreact", "json", "vue"],
+  "eslint.validate": ["javascript", "typescript", "typescriptreact", "json", "jsonc", "vue"],
   "files.associations": {
     "*.css": "tailwindcss"
   },
