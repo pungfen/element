@@ -6,7 +6,7 @@ import { computed, provide, useTemplateRef } from 'vue'
 
 import { X_ELEMENT_IN_FORM, X_FORM_VALIDATIONS } from '@/constants'
 
-import type { XFormItemValidation } from './FormItem.vue'
+import type { XFormItemValidation } from './XFormItem.vue'
 
 export interface XFormProps<D> extends FormProps {
   content?: (scope: { data: D }) => VNodeChild

@@ -79,8 +79,7 @@ const fileList = computed(() =>
         sid = `${genFileId()}`
       }
       return { name, uid: Number(sid), url }
-    }),
-)
+    }))
 
 const locale = inject(X_LOCALE_CONFIG, undefined)
 const { t } = useLocale(locale)
@@ -89,6 +88,7 @@ const { t } = useLocale(locale)
 <template>
   <XUpload
     v-bind="{
+      disabled,
       accept,
       action: oss?.host,
       data,

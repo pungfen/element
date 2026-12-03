@@ -7,7 +7,7 @@ const routes = router.getRoutes().splice(1)
 <template>
   <div class="flex flex-col gap-2">
     <ElSpace>
-      <RouterLink v-for="item of routes" :to="item.path" custom #default="{ navigate }">
+      <RouterLink v-for="item of routes" :key="item.path" :to="item.path" custom #default="{ navigate }">
         <ElButton @click="navigate">{{ item.name }}</ElButton>
       </RouterLink>
 
