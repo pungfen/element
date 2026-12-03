@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 0.9.7
+
+### Patch Changes
+
+- 2a2345b: Preserve Element Plus button defaults and forward the disabled state to OSS uploads.
+
 ## 0.9.6
 
 ### Patch Changes
