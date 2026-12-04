@@ -9,6 +9,5 @@ const visible = defineModel<boolean>()
 </script>
 
 <template>
-  <ElDrawer  v-bind="props"
-    v-model="visible"></ElDrawer>
+  <ElDrawer v-bind="props" v-model="visible"></ElDrawer>
 </template>
