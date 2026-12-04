@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 0.10.0
+
+### Minor Changes
+
+- 70551cd: Add the XDrawer component and expose it through the basic entry and resolver.
+
 ## 0.9.7
 
 ### Patch Changes
