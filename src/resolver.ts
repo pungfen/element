@@ -18,6 +18,7 @@ const XBasicResolve: Record<string, string[]> = {
     'element-plus/es/components/date-picker-panel/style/css',
   ],
   XDialog: [...base, 'element-plus/es/components/dialog/style/css'],
+  XDrawer: [...base, 'element-plus/es/components/drawer/style/css'],
   XForm: [...base, 'element-plus/es/components/form/style/css'],
   XFormItem: [...base, 'element-plus/es/components/form-item/style/css'],
   XInput: [...base, 'element-plus/es/components/input/style/css'],

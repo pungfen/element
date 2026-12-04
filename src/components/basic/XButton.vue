@@ -11,20 +11,7 @@ export interface XButtonConfig {
 
 export type XButtonProps = ButtonProps
 
-const props = withDefaults(defineProps<XButtonProps>(), {
-  autofocus: undefined,
-  autoInsertSpace: undefined,
-  bg: undefined,
-  circle: undefined,
-  dark: undefined,
-  dashed: undefined,
-  disabled: undefined,
-  link: undefined,
-  loading: undefined,
-  plain: undefined,
-  round: undefined,
-  text: undefined,
-})
+const props = defineProps<XButtonProps>()
 
 defineEmits<{ click: [e: MouseEvent] }>()
 </script>

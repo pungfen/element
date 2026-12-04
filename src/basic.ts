@@ -4,6 +4,7 @@ import XCheckbox from '@/components/basic/XCheckbox.vue'
 import XConfigProvider from '@/components/basic/XConfigProvider.vue'
 import XDatePicker from '@/components/basic/XDatePicker.vue'
 import XDialog from '@/components/basic/XDialog.vue'
+import XDrawer from '@/components/basic/XDrawer.vue'
 import XForm from '@/components/basic/XForm.vue'
 import XFormItem from '@/components/basic/XFormItem.vue'
 import XInput from '@/components/basic/XInput.vue'
@@ -22,6 +23,7 @@ export {
   XConfigProvider,
   XDatePicker,
   XDialog,
+  XDrawer,
   XForm,
   XFormItem,
   XInput,
@@ -40,6 +42,7 @@ export * from '@/components/basic/XCheckbox.vue'
 export * from '@/components/basic/XConfigProvider.vue'
 export * from '@/components/basic/XDatePicker.vue'
 export * from '@/components/basic/XDialog.vue'
+export * from '@/components/basic/XDrawer.vue'
 export * from '@/components/basic/XForm.vue'
 export * from '@/components/basic/XFormItem.vue'
 export * from '@/components/basic/XInput.vue'
