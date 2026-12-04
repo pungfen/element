@@ -74,7 +74,7 @@ Add a patch/minor/major entry under `.changeset/`:
 
 ```md
 ---
-"@pungfe/element": patch
+'@pungfe/element': patch
 ---
 
 Upgrade Vue, Element Plus, and workspace tooling dependencies.

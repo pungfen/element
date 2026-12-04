@@ -1,7 +1,5 @@
 <script setup lang="tsx">
-import type { ButtonProps } from 'element-plus'
-
-import { ElButton } from 'element-plus'
+import { type ButtonProps, ElButton } from 'element-plus'
 
 export interface XButtonConfig {
   /**
@@ -13,29 +11,13 @@ export interface XButtonConfig {
 
 export type XButtonProps = ButtonProps
 
-const props = withDefaults(defineProps<XButtonProps>(), {
-  autofocus: undefined,
-  autoInsertSpace: undefined,
-  bg: undefined,
-  circle: undefined,
-  dark: undefined,
-  dashed: undefined,
-  disabled: undefined,
-  link: undefined,
-  loading: undefined,
-  plain: undefined,
-  round: undefined,
-  text: undefined,
-})
+const props = defineProps<XButtonProps>()
 
 defineEmits<{ click: [e: MouseEvent] }>()
 </script>
 
 <template>
-  <ElButton
-    v-bind="props"
-    @click="$emit('click', $event)"
-  >
+  <ElButton v-bind="props" @click="$emit('click', $event)">
     <slot />
   </ElButton>
 </template>

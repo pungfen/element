@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.src.json",
-  "include": ["__tests__/**/*"],
+  "include": ["test/**/*"],
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/vitest.tsbuildinfo",
+    "tsBuildInfoFile": "./node_modules/.tmp/vitest.tsbuildinfo"
   }
 }

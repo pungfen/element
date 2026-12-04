@@ -4,9 +4,6 @@ import type { FunctionalComponent, Ref, VNode } from 'vue'
 
 import { useArrayMap } from '@vueuse/core'
 import { ElOption, ElSelect, useLocale } from 'element-plus'
-import { computed, inject, ref, watch } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XSelectEvents<V> {
   blur: [e: FocusEvent]
@@ -44,7 +41,14 @@ export interface XSelectProps<D, V> {
   supplement?: (lacks: V[]) => D[] | PromiseLike<D[]>
 }
 
-const { allowCreate, data, disabled = undefined, factory, identify, supplement } = defineProps<XSelectProps<D, V>>()
+const {
+  allowCreate,
+  data,
+  disabled = undefined,
+  factory,
+  identify,
+  supplement,
+} = defineProps<XSelectProps<D, V>>()
 
 const emit = defineEmits<XSelectEvents<V>>()
 
@@ -55,22 +59,26 @@ const { t } = useLocale(locale)
 
 const supplements = ref([]) as Ref<D[]>
 const init = useArrayMap(() => data ?? [], factory)
-const options = computed(() => [...useArrayMap(supplements, factory).value, ...init.value])
+const options = computed(() => [
+  ...useArrayMap(supplements, factory).value,
+  ...init.value,
+])
 
 const forward = (value: V) => {
   if (typeof value === 'object') {
     if (identify) {
       return identify(value)
+    } else {
+      throw new Error(
+        "`identify` is required when value's type extends `object` or `object[]`",
+      )
     }
-    else {
-      throw new Error('`identify` is required when value\'s type extends `object` or `object[]`')
-    }
-  }
-  else {
+  } else {
     return value as number | string
   }
 }
-const backward = (key: number | string) => options.value.map(item => item.value).find(item => forward(item) === key)
+const backward = (key: number | string) =>
+  options.value.map((item) => item.value).find((item) => forward(item) === key)
 
 let no = 0
 watch(
@@ -81,33 +89,49 @@ watch(
       const lacks = [
         ...([] as V[]),
         ...(Array.isArray(model.value) ? model.value : [model.value]),
-      ].filter(item => !init.value.map(it => forward(it.value)).includes(forward(item)))
+      ].filter(
+        (item) =>
+          !init.value.map((it) => forward(it.value)).includes(forward(item)),
+      )
       const _no = no
       const _data = await supplement?.(lacks)
       if (_no === no && _data) {
         supplements.value = _data
       }
-    }
-    else {
+    } else {
       supplements.value = []
     }
   },
   { immediate: true },
 )
 
-const localOptions = computed(() => options.value.map((item) => {
-  const key = forward(item.value) as V
-  return { disabled: item.disabled, key, label: item.label, render: item.render, value: key }
-}))
+const localOptions = computed(() =>
+  options.value.map((item) => {
+    const key = forward(item.value) as V
+    return {
+      disabled: item.disabled,
+      key,
+      label: item.label,
+      render: item.render,
+      value: key,
+    }
+  }),
+)
 
 const localModel = computed({
-  get: () => model.value && (Array.isArray(model.value) ? model.value.map(forward) : forward(model.value as V)),
+  get: () =>
+    model.value &&
+    (Array.isArray(model.value)
+      ? model.value.map(forward)
+      : forward(model.value as V)),
   set: (value) => {
     if (Array.isArray(value)) {
-      model.value = value.map(item => backward(item)!) as MV
-    }
-    else {
-      model.value = value === undefined ? undefined : ((backward(value) ?? (allowCreate ? value : undefined)) as MV)
+      model.value = value.map((item) => backward(item)!) as MV
+    } else {
+      model.value =
+        value === undefined
+          ? undefined
+          : ((backward(value) ?? (allowCreate ? value : undefined)) as MV)
     }
   },
 })
@@ -116,7 +140,10 @@ const formItemValidation = inject(X_FORM_ITEM_VALIDATION, undefined)
 if (formItemValidation?.required) {
   const { label, validator } = formItemValidation
   formItemValidation.validator = () => {
-    if (label && (!model.value || (Array.isArray(model.value) && model.value.length === 0))) {
+    if (
+      label &&
+      (!model.value || (Array.isArray(model.value) && model.value.length === 0))
+    ) {
       return t('el.validation.select', { label })
     }
     return validator?.()
@@ -134,7 +161,7 @@ const change = (value: V) => {
   emit('change', value)
 }
 
-const XOption: FunctionalComponent<XSelectOptionProps<V>> = props => (
+const XOption: FunctionalComponent<XSelectOptionProps<V>> = (props) => (
   <ElOption
     disabled={props.disabled}
     label={props.label}
@@ -162,7 +189,7 @@ const XOption: FunctionalComponent<XSelectOptionProps<V>> = props => (
       size,
       collapseTags,
       collapseTagsTooltip,
-      defaultFirstOption: defaultFirstOption || allowCreate
+      defaultFirstOption: defaultFirstOption || allowCreate,
     }"
     v-model="localModel"
     @blur="blur"

@@ -67,9 +67,9 @@ app.use(Element, { advance: true })
 app.use(Element, {
   config: {
     button: { autoInsertSpace: false },
-    table: { showOverflowTooltip: false }
+    table: { showOverflowTooltip: false },
     // oss: { ... } // 供上传等进阶能力使用
-  }
+  },
 })
 ```
 
@@ -98,12 +98,12 @@ export default defineConfig({
   plugins: [
     Components({
       resolvers: [
-        ElementResolver()
+        ElementResolver(),
         // 若使用进阶组件：
         // ElementResolver({ advance: true })
-      ]
-    })
-  ]
+      ],
+    }),
+  ],
 })
 ```
 

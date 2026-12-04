@@ -1,8 +1,11 @@
 <script setup lang="tsx" generic="D, V, MV extends V | V[]">
-import type { CascaderComponentProps, CascaderNodeValue, CascaderOption } from 'element-plus'
+import type {
+  CascaderComponentProps,
+  CascaderNodeValue,
+  CascaderOption,
+} from 'element-plus'
 
 import { ElCascader, useLocale } from 'element-plus'
-import { computed, inject } from 'vue'
 
 import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
@@ -35,14 +38,17 @@ const options = computed(() => (data ?? []) as CascaderOption[])
 
 const localModel = computed({
   get: () => model.value as CascaderNodeValue,
-  set: value => model.value = value as MV,
+  set: (value) => (model.value = value as MV),
 })
 
 const formItemValidation = inject(X_FORM_ITEM_VALIDATION, undefined)
 if (formItemValidation?.required) {
   const { label, validator } = formItemValidation
   formItemValidation.validator = () => {
-    if (label && (!model.value || (Array.isArray(model.value) && model.value.length === 0))) {
+    if (
+      label &&
+      (!model.value || (Array.isArray(model.value) && model.value.length === 0))
+    ) {
       return t('el.validation.cascader', { label })
     }
     return validator?.()

@@ -2,9 +2,7 @@
 import type { ConfigProviderProps } from 'element-plus'
 
 import { ElConfigProvider } from 'element-plus'
-import { computed, provide } from 'vue'
 
-import { X_LOCALE_CONFIG } from '@/constants'
 import { zhCn } from '@/locales'
 
 const { locale } = defineProps<XConfigProviderProps>()

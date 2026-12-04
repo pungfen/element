@@ -2,10 +2,6 @@
 import type { PaginationProps } from 'element-plus'
 
 import { ElPagination, useLocale } from 'element-plus'
-import { computed, inject } from 'vue'
-
-import { useXConfig } from '@/composables/useXConfig'
-import { X_LOCALE_CONFIG } from '@/constants'
 
 export interface XPaginationConfig {
   defaultPageSize?: PaginationProps['defaultPageSize']
@@ -21,13 +17,18 @@ export interface XPaginationProps extends XPaginationConfig {
 }
 
 const { defaultPageSize, layout } = defineProps<XPaginationProps>()
-const emit = defineEmits<{ currentChange: [value: number], sizeChange: [value: number] }>()
+const emit = defineEmits<{
+  currentChange: [value: number]
+  sizeChange: [value: number]
+}>()
 const currentPage = defineModel<number>('currentPage')
 const pageSize = defineModel<number>('pageSize')
 
 const config = useXConfig('pagination')
 const _layout = computed(() => layout ?? config.value?.layout)
-const _defaultPageSize = computed(() => defaultPageSize ?? config.value?.defaultPageSize)
+const _defaultPageSize = computed(
+  () => defaultPageSize ?? config.value?.defaultPageSize,
+)
 
 const locale = inject(X_LOCALE_CONFIG)
 useLocale(locale)

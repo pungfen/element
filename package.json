@@ -62,7 +62,6 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "pnpm -C __play__ dev",
     "build": "vite build",
     "build:dev": "vite build --mode staging",
     "test": "vitest",
@@ -98,12 +97,14 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "eslint": "catalog:",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-vue": "^10.13.0",
     "fast-glob": "^3.3.3",
     "happy-dom": "catalog:",
     "jsdom": "^31.0.1",
     "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
     "simple-git-hooks": "^2.14.0",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",

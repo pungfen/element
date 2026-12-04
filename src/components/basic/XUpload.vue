@@ -3,9 +3,6 @@ import type { UploadFile, UploadProps } from 'element-plus'
 import type { VNodeChild } from 'vue'
 
 import { ElUpload } from 'element-plus'
-import { inject } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION } from '@/constants'
 
 export interface XUploadProps {
   accept?: UploadProps['accept']
@@ -32,7 +29,7 @@ const {
 
 defineSlots<{
   default: () => VNodeChild
-  file: (scope: { file: UploadFile, index: number }) => VNodeChild
+  file: (scope: { file: UploadFile; index: number }) => VNodeChild
   tip: () => VNodeChild
   trigger: () => VNodeChild
 }>()
@@ -72,33 +69,20 @@ const preview: UploadProps['onPreview'] = (uploadFile) => {
       beforeUpload,
       onPreview: preview,
       onSuccess: success,
-      onRemove: remove
+      onRemove: remove,
     }"
   >
     <slot />
 
-    <template
-      v-if="'file' in $slots"
-      #file="{ file, index }"
-    >
-      <slot
-        name="file"
-        :file="file"
-        :index="index"
-      />
+    <template v-if="'file' in $slots" #file="{ file, index }">
+      <slot name="file" :file="file" :index="index" />
     </template>
 
-    <template
-      v-if="'tip' in $slots"
-      #tip
-    >
+    <template v-if="'tip' in $slots" #tip>
       <slot name="tip" />
     </template>
 
-    <template
-      v-if="'trigger' in $slots"
-      #trigger
-    >
+    <template v-if="'trigger' in $slots" #trigger>
       <slot name="trigger" />
     </template>
   </ElUpload>

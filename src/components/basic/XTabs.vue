@@ -4,9 +4,6 @@ import type { TabsProps } from 'element-plus'
 import { createEventHook } from '@vueuse/core'
 import { ElTabs } from 'element-plus'
 import { type VNodeChild } from 'vue'
-import { provide } from 'vue'
-
-import { X_ELEMENT_IN_TABS, X_TABS_MODEL_UPDATE_HOOK } from '@/constants'
 
 export interface XTabsEvents<V> {
   change: [name: V]
@@ -21,7 +18,7 @@ export interface XTabsProps {
 }
 
 const { addable, editable, tabPosition, type } = defineProps<XTabsProps>()
-defineSlots<{ addIcon: () => VNodeChild, default: () => VNodeChild }>()
+defineSlots<{ addIcon: () => VNodeChild; default: () => VNodeChild }>()
 
 defineEmits<XTabsEvents<V>>()
 
@@ -30,7 +27,7 @@ provide(X_ELEMENT_IN_TABS, true)
 
 const modelUpdateHook = createEventHook()
 provide(X_TABS_MODEL_UPDATE_HOOK, modelUpdateHook)
-modelUpdateHook.on(value => (model.value = value))
+modelUpdateHook.on((value) => (model.value = value))
 </script>
 
 <template>
@@ -43,10 +40,7 @@ modelUpdateHook.on(value => (model.value = value))
   >
     <slot />
 
-    <template
-      v-if="'addIcon' in $slots"
-      #add-icon
-    >
+    <template v-if="'addIcon' in $slots" #add-icon>
       <slot name="addIcon" />
     </template>
   </ElTabs>

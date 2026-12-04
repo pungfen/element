@@ -1,9 +1,7 @@
 <script setup lang="tsx">
 import { ElPopconfirm, useLocale } from 'element-plus'
-import { computed, inject } from 'vue'
 
 import { XButton, type XButtonProps } from '@/basic'
-import { X_ELEMENT_IN_TABLE, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XButtonConfirmProps extends XButtonProps {
   title?: string
@@ -22,8 +20,12 @@ const _link = computed(() => link ?? inTable)
 </script>
 
 <template>
-  <ElPopconfirm :title="title ?? t('el.common.confirmExecute')" width="auto" @cancel="() => emit('cancel')"
-    @confirm="() => emit('confirm')">
+  <ElPopconfirm
+    :title="title ?? t('el.common.confirmExecute')"
+    width="auto"
+    @cancel="() => emit('cancel')"
+    @confirm="() => emit('confirm')"
+  >
     <template #reference>
       <XButton v-bind="{ disabled, icon, type, link: _link, size, text }">
         <slot />

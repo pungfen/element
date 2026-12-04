@@ -3,9 +3,6 @@ import type { InputProps } from 'element-plus'
 import type { VNode } from 'vue'
 
 import { ElInput, useLocale } from 'element-plus'
-import { inject } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XInputProps {
   autocomplete?: InputProps['autocomplete']
@@ -21,8 +18,18 @@ export interface XInputProps {
 }
 
 const { disabled = undefined } = defineProps<XInputProps>()
-defineSlots<{ append: () => VNode, prefix: () => VNode, prepend: () => VNode, suffix: () => VNode }>()
-const emit = defineEmits<{ blur: [e: FocusEvent], change: [e: MV], focus: [e: FocusEvent], keydown: [e: Event | KeyboardEvent] }>()
+defineSlots<{
+  append: () => VNode
+  prefix: () => VNode
+  prepend: () => VNode
+  suffix: () => VNode
+}>()
+const emit = defineEmits<{
+  blur: [e: FocusEvent]
+  change: [e: MV]
+  focus: [e: FocusEvent]
+  keydown: [e: Event | KeyboardEvent]
+}>()
 const model = defineModel<MV>()
 const locale = inject(X_LOCALE_CONFIG, undefined)
 const { t } = useLocale(locale)
@@ -63,7 +70,7 @@ const keydown = (e: Event | KeyboardEvent) => {
       showPassword,
       autocomplete,
       autosize,
-      placeholder: placeholder ?? t('el.input.placeholder')
+      placeholder: placeholder ?? t('el.input.placeholder'),
     }"
     v-model="model"
     @blur="blur"
@@ -71,31 +78,19 @@ const keydown = (e: Event | KeyboardEvent) => {
     @change="change"
     @keydown="keydown"
   >
-    <template
-      v-if="'append' in $slots"
-      #append
-    >
+    <template v-if="'append' in $slots" #append>
       <slot name="append" />
     </template>
 
-    <template
-      v-if="'prepend' in $slots"
-      #prepend
-    >
+    <template v-if="'prepend' in $slots" #prepend>
       <slot name="prepend" />
     </template>
 
-    <template
-      v-if="'prefix' in $slots"
-      #prefix
-    >
+    <template v-if="'prefix' in $slots" #prefix>
       <slot name="prefix" />
     </template>
 
-    <template
-      v-if="'suffix' in $slots"
-      #suffix
-    >
+    <template v-if="'suffix' in $slots" #suffix>
       <slot name="suffix" />
     </template>
   </ElInput>

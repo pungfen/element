@@ -2,9 +2,6 @@
 import type { CheckboxProps, CheckboxValueType } from 'element-plus'
 
 import { ElCheckbox, useLocale } from 'element-plus'
-import { inject } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XCheckboxProps {
   disabled?: boolean
@@ -39,8 +36,5 @@ if (formItemValidation?.required) {
 </script>
 
 <template>
-  <ElCheckbox
-    v-bind="{ disabled }"
-    v-model="model"
-  />
+  <ElCheckbox v-bind="{ disabled }" v-model="model" />
 </template>

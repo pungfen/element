@@ -2,10 +2,6 @@
 import type { DatePickerProps } from 'element-plus'
 
 import { ElDatePicker, useLocale } from 'element-plus'
-import { computed, inject } from 'vue'
-
-import { useXConfig } from '@/composables/useXConfig'
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XDateConfig {
   teleported?: boolean
@@ -23,9 +19,14 @@ export interface XDatePickerProps extends XDateConfig {
   type?: DatePickerProps['type']
 }
 
-const { disabled = undefined, teleported = true, type = 'date', valueFormat } = defineProps<XDatePickerProps>()
+const {
+  disabled = undefined,
+  teleported = true,
+  type = 'date',
+  valueFormat,
+} = defineProps<XDatePickerProps>()
 
-defineEmits<{ blur: [e: FocusEvent], clear: [], focus: [e: FocusEvent] }>()
+defineEmits<{ blur: [e: FocusEvent]; clear: []; focus: [e: FocusEvent] }>()
 
 const model = defineModel<V>()
 const start = defineModel<V>('start')
@@ -38,8 +39,7 @@ const modelValue = computed({
   get() {
     if (type.includes('range') && start.value && end.value) {
       return [start.value, end.value]
-    }
-    else if (!type.includes('range')) {
+    } else if (!type.includes('range')) {
       return model.value
     }
     return null
@@ -48,8 +48,7 @@ const modelValue = computed({
     if (type.includes('range')) {
       start.value = ((value ?? []) as V[])[0]
       end.value = ((value ?? []) as V[])[1]
-    }
-    else {
+    } else {
       model.value = value as V
     }
   },
@@ -61,8 +60,7 @@ if (formItemValidation?.required) {
   formItemValidation.validator = () => {
     if (label && type.includes('range') && (!start.value || !end.value)) {
       return t('el.validation.datepicker', { label })
-    }
-    else if (label && !type.includes('range') && !model.value) {
+    } else if (label && !type.includes('range') && !model.value) {
       return t('el.validation.datepicker', { label })
     }
     return validator?.()
@@ -81,11 +79,13 @@ const _valueFormat = computed(() => valueFormat ?? config.value?.valueFormat)
       type,
       valueFormat: _valueFormat,
       placeholder: placeholder ?? t('el.datepicker.placeholder'),
-      startPlaceholder: startPlaceholder ?? placeholder ?? t('el.datepicker.startPlaceholder'),
-      endPlaceholder: endPlaceholder ?? placeholder ?? t('el.datepicker.endPlaceholder'),
+      startPlaceholder:
+        startPlaceholder ?? placeholder ?? t('el.datepicker.startPlaceholder'),
+      endPlaceholder:
+        endPlaceholder ?? placeholder ?? t('el.datepicker.endPlaceholder'),
       shortcuts,
       size,
-      teleported
+      teleported,
     }"
     v-model="modelValue"
     @blur="$emit('blur', $event)"

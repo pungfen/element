@@ -2,28 +2,50 @@
 import type { Ref, VNodeChild } from 'vue'
 
 import { Rank, Setting } from '@element-plus/icons-vue'
-import { useArrayFilter, useArrayMap, useArrayReduce, useDebounceFn, useElementSize } from '@vueuse/core'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
-import { ElFormItem, ElPopover, ElScrollbar, ElSpace, ElSwitch, ElText, useLocale } from 'element-plus'
-import { computed, inject, nextTick, ref, useTemplateRef } from 'vue'
+import {
+  ElFormItem,
+  ElPopover,
+  ElScrollbar,
+  ElSpace,
+  ElSwitch,
+  ElText,
+  useLocale,
+} from 'element-plus'
 import { ComponentExposed } from 'vue-component-type-helpers'
 
 import type { Paging, TableColumnField } from '@/types'
 
 import { XButtonAsync, type XTableRequestColumnsProps } from '@/advance'
-import { type DefaultRow, XButton, XForm, XFormItem, XInput, XPagination, XTable, type XTableColumnProps, type XTableEvents, type XTableProps } from '@/basic'
-import { X_LOCALE_CONFIG } from '@/constants'
+import {
+  type DefaultRow,
+  XButton,
+  XForm,
+  XFormItem,
+  XInput,
+  XPagination,
+  XTable,
+  type XTableColumnProps,
+  type XTableEvents,
+  type XTableProps,
+} from '@/basic'
 
-export interface XTableRequestConfigColumnsProps<QR, D> extends Omit<XTableRequestColumnsProps<D>, 'content'> {
-  content?: (scope: { index: number, row: D }) => VNodeChild
+export interface XTableRequestConfigColumnsProps<QR, D> extends Omit<
+  XTableRequestColumnsProps<D>,
+  'content'
+> {
+  content?: (scope: { index: number; row: D }) => VNodeChild
   search?: (scope: { query: QR }) => VNodeChild
 }
 
 export interface XTableRequestConfigEvents<PT, QR, D> extends XTableEvents<D> {
-  prepare: [parameters: { path: PT, query: QR }]
+  prepare: [parameters: { path: PT; query: QR }]
 }
 
-export interface XTableRequestConfigProps<U, PT, QR, D extends DefaultRow> extends Omit<XTableProps<D>, 'border' | 'columns' | 'showOverflowTooltip'>, Pick<XTableColumnProps<D>, 'selectable'> {
+export interface XTableRequestConfigProps<U, PT, QR, D extends DefaultRow>
+  extends
+    Omit<XTableProps<D>, 'border' | 'columns' | 'showOverflowTooltip'>,
+    Pick<XTableColumnProps<D>, 'selectable'> {
   config: Record<string, XTableRequestConfigColumnsProps<QR, D>>
   fields: () => {
     data: Ref<TableColumnField[]>
@@ -51,7 +73,19 @@ export interface XTableRequestConfigProps<U, PT, QR, D extends DefaultRow> exten
   showSelection?: boolean
 }
 
-const { config, fields, fit = undefined, header, pagination = true, paginationLayout, request, rowClassName, rowStyle, selectable, showSelection = false } = defineProps<XTableRequestConfigProps<U, PT, QR, D>>()
+const {
+  config,
+  fields,
+  fit = undefined,
+  header,
+  pagination = true,
+  paginationLayout,
+  request,
+  rowClassName,
+  rowStyle,
+  selectable,
+  showSelection = false,
+} = defineProps<XTableRequestConfigProps<U, PT, QR, D>>()
 const emit = defineEmits<XTableRequestConfigEvents<PT, QR, D>>()
 
 const { data, execute, isFetching, paging, path, query, url } = request()
@@ -68,7 +102,7 @@ const reset = useDebounceFn(async () => {
 })
 
 const { data: fieldsData, loading, update } = fields()
-const visibleColumns = useArrayFilter(fieldsData, it => it.visible)
+const visibleColumns = useArrayFilter(fieldsData, (it) => it.visible)
 
 const _visibleColumns = useArrayMap(visibleColumns, (it) => {
   const _config = config[it.code]
@@ -81,11 +115,17 @@ const _visibleColumns = useArrayMap(visibleColumns, (it) => {
   } as XTableColumnProps<D>
 })
 
-const pendingColumns = computed<XTableColumnProps<D>[]>(() => showSelection ? [{ selectable, type: 'selection' }] : [])
+const pendingColumns = computed<XTableColumnProps<D>[]>(() =>
+  showSelection ? [{ selectable, type: 'selection' }] : [],
+)
 
-const columns = useArrayReduce(_visibleColumns, (s, i) => s.concat(i), pendingColumns)
+const columns = useArrayReduce(
+  _visibleColumns,
+  (s, i) => s.concat(i),
+  pendingColumns,
+)
 
-const searchColumns = useArrayFilter(visibleColumns, it => it.search)
+const searchColumns = useArrayFilter(visibleColumns, (it) => it.search)
 
 const searchShow = computed(() => !!searchColumns.value.length)
 
@@ -112,26 +152,31 @@ const size = useElementSize(container)
 const Q = () => (
   <XForm
     content={({ data }) => (
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-2">
+      <div class='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-2'>
         {[
-          ...searchColumns.value.map(
-            (it) => {
-              const _config = config[it.code]
-              return (
-                <XFormItem
-                  content={() => _config?.search?.({ query: data as QR }) ?? <XInput disabled modelValue={it.code} />}
-                  label={_config?.label ?? it.label}
-                />
-              )
-            },
-          ),
+          ...searchColumns.value.map((it) => {
+            const _config = config[it.code]
+            return (
+              <XFormItem
+                content={() =>
+                  _config?.search?.({ query: data as QR }) ?? (
+                    <XInput disabled modelValue={it.code} />
+                  )
+                }
+                label={_config?.label ?? it.label}
+              />
+            )
+          }),
           <ElFormItem>
             {{
               default: () => (
                 <ElSpace>
                   <XButtonAsync
                     action={() => {
-                      const _q = query.value as { pageIndex?: number, pageSize?: number }
+                      const _q = query.value as {
+                        pageIndex?: number
+                        pageSize?: number
+                      }
                       _q.pageIndex = undefined
                       _q.pageSize = undefined
                       search()
@@ -139,10 +184,12 @@ const Q = () => (
                   >
                     {t('el.common.query')}
                   </XButtonAsync>
-                  <XButton onClick={() => reset()}>{t('el.common.reset')}</XButton>
+                  <XButton onClick={() => reset()}>
+                    {t('el.common.reset')}
+                  </XButton>
                 </ElSpace>
               ),
-              label: () => <div style="height: 22px"></div>,
+              label: () => <div style='height: 22px'></div>,
             }}
           </ElFormItem>,
         ]}
@@ -150,11 +197,20 @@ const Q = () => (
     )}
     data={query.value as object}
     disabled={loading.value || isFetching.value}
-    labelPosition={locale?.value.name.toLowerCase() === 'zh-cn' ? 'left' : 'top'}
+    labelPosition={
+      locale?.value.name.toLowerCase() === 'zh-cn' ? 'left' : 'top'
+    }
   />
 )
 
-const H = () => header?.({ data: data.value, isFetching: isFetching.value, paging: paging.value, path: path.value, query: query.value })
+const H = () =>
+  header?.({
+    data: data.value,
+    isFetching: isFetching.value,
+    paging: paging.value,
+    path: path.value,
+    query: query.value,
+  })
 
 const T = () => (
   <XTable
@@ -164,7 +220,7 @@ const T = () => (
     fit={fit}
     height={size.height.value}
     onHeaderDragend={(newWidth, _oldWidth, column) => {
-      const item = fieldsData.value.find(it => it.code === column.columnKey)
+      const item = fieldsData.value.find((it) => it.code === column.columnKey)
       if (item) {
         item.width = newWidth
         nextTick(() => {
@@ -172,10 +228,10 @@ const T = () => (
         })
       }
     }}
-    onRowClick={row => emit('rowClick', row)}
-    onRowDblclick={row => emit('rowDblclick', row)}
-    onScroll={data => emit('scroll', data)}
-    onSelectionChange={rows => emit('selectionChange', rows)}
+    onRowClick={(row) => emit('rowClick', row)}
+    onRowDblclick={(row) => emit('rowDblclick', row)}
+    onScroll={(data) => emit('scroll', data)}
+    onSelectionChange={(rows) => emit('selectionChange', rows)}
     ref={table}
     rowClassName={rowClassName}
     rowStyle={rowStyle}
@@ -184,18 +240,29 @@ const T = () => (
 )
 
 const S = () => (
-  <ElPopover popper-class="shadow-xl bg-(--el-bg-color)" trigger="click" width="auto">
+  <ElPopover
+    popper-class='shadow-xl bg-(--el-bg-color)'
+    trigger='click'
+    width='auto'
+  >
     {{
       default: () => (
-        <div class="flex flex-col gap-2">
-          <ElText size="large">{t('el.common.tableConfigTitle')}</ElText>
+        <div class='flex flex-col gap-2'>
+          <ElText size='large'>{t('el.common.tableConfigTitle')}</ElText>
           <ElScrollbar max-height={500}>
-            <div class="flex flex-col divide-y divide-[#f2f6fc]" ref={sortable}>
-              {() => fieldsData.value.map(
-                it => (
-                  <div class="flex w-50 items-center gap-2 py-2">
-                    <XButton class="cursor-grab" disabled={false} icon={Rank} size="small" text type="primary" />
-                    <ElText class="flex-1 text-ellipsis">{it.label}</ElText>
+            <div class='flex flex-col divide-y divide-[#f2f6fc]' ref={sortable}>
+              {() =>
+                fieldsData.value.map((it) => (
+                  <div class='flex w-50 items-center gap-2 py-2'>
+                    <XButton
+                      class='cursor-grab'
+                      disabled={false}
+                      icon={Rank}
+                      size='small'
+                      text
+                      type='primary'
+                    />
+                    <ElText class='flex-1 text-ellipsis'>{it.label}</ElText>
                     <ElSwitch
                       disabled={false}
                       modelValue={it.visible}
@@ -205,16 +272,23 @@ const S = () => (
                           update(fieldsData.value)
                         })
                       }}
-                      size="small"
+                      size='small'
                     />
                   </div>
-                ),
-              )}
+                ))
+              }
             </div>
           </ElScrollbar>
         </div>
       ),
-      reference: () => <XButton class="absolute top-0 right-0 z-1000" disabled={false} icon={Setting} text />,
+      reference: () => (
+        <XButton
+          class='absolute top-0 right-0 z-1000'
+          disabled={false}
+          icon={Setting}
+          text
+        />
+      ),
     }}
   </ElPopover>
 )
@@ -229,22 +303,33 @@ const P = () => (
       _q.pageIndex = 1
       execute()
     }}
-    onUpdate:currentPage={value => (query.value as { pageIndex?: number }).pageIndex = value ?? 0}
-    onUpdate:pageSize={value => (query.value as { pageSize?: number }).pageSize = value ?? 0}
+    onUpdate:currentPage={(value) =>
+      ((query.value as { pageIndex?: number }).pageIndex = value ?? 0)
+    }
+    onUpdate:pageSize={(value) =>
+      ((query.value as { pageSize?: number }).pageSize = value ?? 0)
+    }
     pageSize={paging.value.pageSize}
-    size="small"
+    size='small'
     total={paging.value.itemCount}
   />
 )
 
-defineExpose({ data, isFetching, paging, path, query, reset, search, table, url })
+defineExpose({
+  data,
+  isFetching,
+  paging,
+  path,
+  query,
+  reset,
+  search,
+  table,
+  url,
+})
 </script>
 
 <template>
-  <Q
-    v-if="searchShow"
-    class="rounded bg-(--el-fill-color-darker) px-2 pt-4"
-  />
+  <Q v-if="searchShow" class="rounded bg-(--el-fill-color-darker) px-2 pt-4" />
 
   <H />
 
@@ -258,10 +343,7 @@ defineExpose({ data, isFetching, paging, path, query, reset, search, table, url 
       <T />
     </div>
 
-    <div
-      v-if="pagination"
-      class="flex justify-end"
-    >
+    <div v-if="pagination" class="flex justify-end">
       <P />
     </div>
   </div>
