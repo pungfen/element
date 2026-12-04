@@ -4,9 +4,6 @@ import type { FunctionalComponent, Ref, VNode } from 'vue'
 
 import { useArrayMap } from '@vueuse/core'
 import { ElOption, ElSelect, useLocale } from 'element-plus'
-import { computed, inject, ref, watch } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XSelectEvents<V> {
   blur: [e: FocusEvent]

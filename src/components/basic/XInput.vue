@@ -3,9 +3,6 @@ import type { InputProps } from 'element-plus'
 import type { VNode } from 'vue'
 
 import { ElInput, useLocale } from 'element-plus'
-import { inject } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XInputProps {
   autocomplete?: InputProps['autocomplete']

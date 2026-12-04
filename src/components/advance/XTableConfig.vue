@@ -2,7 +2,6 @@
 import type { Ref, VNodeChild } from 'vue'
 
 import { Rank, Setting } from '@element-plus/icons-vue'
-import { useArrayFilter, useArrayMap } from '@vueuse/core'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 import {
   ElPopover,
@@ -11,7 +10,6 @@ import {
   ElText,
   useLocale,
 } from 'element-plus'
-import { inject, nextTick, ref } from 'vue'
 
 import type { TableColumnField } from '@/types'
 

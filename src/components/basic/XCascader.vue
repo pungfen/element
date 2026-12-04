@@ -6,7 +6,6 @@ import type {
 } from 'element-plus'
 
 import { ElCascader, useLocale } from 'element-plus'
-import { computed, inject } from 'vue'
 
 import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 

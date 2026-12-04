@@ -1,8 +1,6 @@
 <script setup lang="tsx" generic="U, PT, QR, D">
 import type { Ref, VNodeChild } from 'vue'
 
-import { useDebounceFn } from '@vueuse/core'
-
 import type { Paging } from '@/types'
 
 export interface XRequestEvents<PT, QR> {

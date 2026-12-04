@@ -7,11 +7,6 @@ import type { ElementConfig } from '@/types'
 import * as advances from '@/advance'
 import * as basics from '@/basic'
 import { mergeElementConfig } from '@/composables/useElementConfig'
-import {
-  X_ELEMENT_CONFIG,
-  X_ELEMENT_INSTALLED,
-  X_ELEMENT_VERSION,
-} from '@/constants'
 
 import { version } from '../package.json'
 

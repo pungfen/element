@@ -1,12 +1,20 @@
 <script setup lang="tsx">
-import type { DialogProps } from 'element-plus'
 import type { VNodeChild } from 'vue'
 
-import { ElDialog } from 'element-plus'
+import { type DialogProps, ElDialog } from 'element-plus'
 
-export type XDialogProps = DialogProps
+export type XDialogProps = Omit<DialogProps, 'modelValue'>
 
-const props = defineProps<XDialogProps>()
+const props = withDefaults(defineProps<XDialogProps>(), {
+  alignCenter: undefined,
+  closeOnClickModal: undefined,
+  closeOnPressEscape: undefined,
+  draggable: undefined,
+  lockScroll: undefined,
+  modal: undefined,
+  overflow: undefined,
+  showClose: undefined,
+})
 
 defineSlots<{
   default?: () => VNodeChild

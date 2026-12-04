@@ -3,9 +3,6 @@ import type { UploadFile, UploadProps } from 'element-plus'
 import type { VNodeChild } from 'vue'
 
 import { ElUpload } from 'element-plus'
-import { inject } from 'vue'
-
-import { X_FORM_ITEM_VALIDATION } from '@/constants'
 
 export interface XUploadProps {
   accept?: UploadProps['accept']

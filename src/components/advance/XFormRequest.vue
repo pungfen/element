@@ -1,9 +1,6 @@
 <script setup lang="tsx" generic="U, PT, QR, D extends object">
 import type { Ref, VNodeChild } from 'vue'
 
-import { useDebounceFn } from '@vueuse/core'
-import { computed, useTemplateRef } from 'vue'
-
 import { XForm, type XFormProps } from '@/basic'
 
 export interface XFormRequestEvents<PT, QR> {

@@ -2,10 +2,6 @@
 import type { DatePickerProps } from 'element-plus'
 
 import { ElDatePicker, useLocale } from 'element-plus'
-import { computed, inject } from 'vue'
-
-import { useXConfig } from '@/composables/useXConfig'
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XDateConfig {
   teleported?: boolean

@@ -2,13 +2,6 @@
 import type { Ref, VNodeChild } from 'vue'
 
 import { Rank, Setting } from '@element-plus/icons-vue'
-import {
-  useArrayFilter,
-  useArrayMap,
-  useArrayReduce,
-  useDebounceFn,
-  useElementSize,
-} from '@vueuse/core'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 import {
   ElFormItem,
@@ -19,7 +12,6 @@ import {
   ElText,
   useLocale,
 } from 'element-plus'
-import { computed, inject, nextTick, ref, useTemplateRef } from 'vue'
 import { ComponentExposed } from 'vue-component-type-helpers'
 
 import type { Paging, TableColumnField } from '@/types'
@@ -37,7 +29,6 @@ import {
   type XTableEvents,
   type XTableProps,
 } from '@/basic'
-import { X_LOCALE_CONFIG } from '@/constants'
 
 export interface XTableRequestConfigColumnsProps<QR, D> extends Omit<
   XTableRequestColumnsProps<D>,

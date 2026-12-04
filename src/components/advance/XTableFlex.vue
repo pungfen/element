@@ -2,9 +2,6 @@
 import type { ScrollbarInstance, TableColumnCtx } from 'element-plus'
 import type { CSSProperties } from 'vue'
 
-import { useElementSize } from '@vueuse/core'
-import { computed, useTemplateRef } from 'vue'
-
 import {
   type DefaultRow,
   XTable,

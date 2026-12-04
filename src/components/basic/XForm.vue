@@ -2,9 +2,6 @@
 import type { VNodeChild } from 'vue'
 
 import { ElForm, type FormProps } from 'element-plus'
-import { computed, provide, useTemplateRef } from 'vue'
-
-import { X_ELEMENT_IN_FORM, X_FORM_VALIDATIONS } from '@/constants'
 
 import type { XFormItemValidation } from './XFormItem.vue'
 

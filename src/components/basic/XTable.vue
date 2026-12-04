@@ -7,10 +7,7 @@ import type {
 import type { CSSProperties, VNode, VNodeChild } from 'vue'
 
 import { ElTable, ElTableColumn } from 'element-plus'
-import { computed, defineComponent, provide, useTemplateRef } from 'vue'
 
-import { useXConfig } from '@/composables/useXConfig'
-import { X_ELEMENT_IN_TABLE } from '@/constants'
 export type DefaultRow = Record<PropertyKey, unknown>
 export interface XTableColumnProps<D> {
   align?: string

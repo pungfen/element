@@ -41,10 +41,4 @@ export default withVueTs(
     },
   },
 
-  {
-    files: ['__play__/src/**/*.vue'],
-    rules: {
-      'vue/multi-word-component-names': 'off',
-    },
-  },
 )

@@ -35,6 +35,7 @@ export default defineConfig(({ mode }) => ({
     AutoImport({
       dirs: ['./src/composables', './src/constants'],
       imports: ['@vueuse/core', 'vue'],
+      vueTemplate: true,
     }),
   ],
   resolve: {

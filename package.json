@@ -62,7 +62,6 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "pnpm -C __play__ dev",
     "build": "vite build",
     "build:dev": "vite build --mode staging",
     "test": "vitest",

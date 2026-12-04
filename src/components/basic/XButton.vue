@@ -1,7 +1,5 @@
 <script setup lang="tsx">
-import type { ButtonProps } from 'element-plus'
-
-import { ElButton } from 'element-plus'
+import { type ButtonProps, ElButton } from 'element-plus'
 
 export interface XButtonConfig {
   /**
