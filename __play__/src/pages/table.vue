@@ -7,18 +7,20 @@ interface User {
 }
 
 const table = ref<ComponentExposed<typeof XTable> | null>()
-const data = ref<User[]>(Array.from({ length: 20 }).fill(null).map(
-  (_, index) => ({
-    age: useToNumber((Math.random() * 100).toFixed(0)).value,
-    id: index,
-    name: `name_${index}`,
-    sex: {
-      code: '',
-      message: index % 2 ? '男' : '女',
-      type: '',
-    },
-  }),
-))
+const data = ref<User[]>(
+  Array.from({ length: 20 })
+    .fill(null)
+    .map((_, index) => ({
+      age: useToNumber((Math.random() * 100).toFixed(0)).value,
+      id: index,
+      name: `name_${index}`,
+      sex: {
+        code: '',
+        message: index % 2 ? '男' : '女',
+        type: '',
+      },
+    })),
+)
 
 const Content = () => (
   <XTable
@@ -34,18 +36,20 @@ const Content = () => (
       const wrap = table.value!.scrollBarRef!.wrapRef!
       const distance = wrap.scrollHeight - scrollTop - wrap.clientHeight - 10
       if (distance < -1) {
-        data.value.push(...Array.from({ length: 5 }).fill(null).map(
-          (_, index) => ({
-            age: useToNumber((Math.random() * 100).toFixed(0)).value,
-            id: index,
-            name: `name_${index}`,
-            sex: {
-              code: '',
-              message: index % 2 ? '男' : '女',
-              type: '',
-            },
-          }),
-        ))
+        data.value.push(
+          ...Array.from({ length: 5 })
+            .fill(null)
+            .map((_, index) => ({
+              age: useToNumber((Math.random() * 100).toFixed(0)).value,
+              id: index,
+              name: `name_${index}`,
+              sex: {
+                code: '',
+                message: index % 2 ? '男' : '女',
+                type: '',
+              },
+            })),
+        )
       }
     })}
     ref={table}

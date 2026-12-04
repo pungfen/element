@@ -17,7 +17,9 @@ export const defaultElementConfig: ElementConfig = {
   },
 }
 
-export const mergeElementConfig = (config: ElementConfig = {}): ElementConfig => {
+export const mergeElementConfig = (
+  config: ElementConfig = {},
+): ElementConfig => {
   return {
     button: { ...defaultElementConfig.button, ...config.button },
     datePicker: { ...defaultElementConfig.datePicker, ...config.datePicker },
@@ -32,6 +34,8 @@ export const provideElementConfig = (config: MaybeRef<ElementConfig>) => {
 }
 
 export const useElementConfig = () => {
-  const config = getCurrentInstance() ? inject(X_ELEMENT_CONFIG, defaultElementConfig) : defaultElementConfig
+  const config = getCurrentInstance()
+    ? inject(X_ELEMENT_CONFIG, defaultElementConfig)
+    : defaultElementConfig
   return { config }
 }

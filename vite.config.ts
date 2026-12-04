@@ -32,7 +32,10 @@ export default defineConfig(({ mode }) => ({
     VueJsx(),
     Tailwindcss(),
     Dts({ entryRoot: 'src', tsconfigPath: './tsconfig.src.json' }),
-    AutoImport({ dirs: ['./src/composables', './src/constants'], imports: ['@vueuse/core', 'vue'] }),
+    AutoImport({
+      dirs: ['./src/composables', './src/constants'],
+      imports: ['@vueuse/core', 'vue'],
+    }),
   ],
   resolve: {
     alias: {

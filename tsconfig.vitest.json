@@ -2,6 +2,6 @@
   "extends": "./tsconfig.src.json",
   "include": ["__tests__/**/*"],
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/vitest.tsbuildinfo",
+    "tsBuildInfoFile": "./node_modules/.tmp/vitest.tsbuildinfo"
   }
 }

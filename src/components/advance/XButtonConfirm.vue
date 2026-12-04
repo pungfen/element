@@ -22,8 +22,12 @@ const _link = computed(() => link ?? inTable)
 </script>
 
 <template>
-  <ElPopconfirm :title="title ?? t('el.common.confirmExecute')" width="auto" @cancel="() => emit('cancel')"
-    @confirm="() => emit('confirm')">
+  <ElPopconfirm
+    :title="title ?? t('el.common.confirmExecute')"
+    width="auto"
+    @cancel="() => emit('cancel')"
+    @confirm="() => emit('confirm')"
+  >
     <template #reference>
       <XButton v-bind="{ disabled, icon, type, link: _link, size, text }">
         <slot />

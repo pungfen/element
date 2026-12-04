@@ -20,4 +20,5 @@ export const defaultConfig: ElementConfig = {
   },
 }
 
-export const useXConfig = <K extends keyof ElementConfig>(key: K) => computedInject(X_ELEMENT_CONFIG, config => config[key], defaultConfig)
+export const useXConfig = <K extends keyof ElementConfig>(key: K) =>
+  computedInject(X_ELEMENT_CONFIG, (config) => config[key], defaultConfig)

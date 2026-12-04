@@ -1,4 +1,9 @@
-import type { XButtonConfig, XDateConfig, XPaginationConfig, XTableConfig } from '@/basic'
+import type {
+  XButtonConfig,
+  XDateConfig,
+  XPaginationConfig,
+  XTableConfig,
+} from '@/basic'
 
 export interface ElementConfig {
   button?: XButtonConfig

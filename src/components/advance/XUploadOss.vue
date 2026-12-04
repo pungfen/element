@@ -26,7 +26,9 @@ const model = defineModel<MV>()
 
 const config = inject(X_ELEMENT_CONFIG)
 
-const oss = computed(() => (typeof config?.oss === 'function' ? config.oss() : config?.oss))
+const oss = computed(() =>
+  typeof config?.oss === 'function' ? config.oss() : config?.oss,
+)
 
 const url = ref('')
 const data = (file: { name: string }) => {
@@ -47,12 +49,15 @@ const beforeUpload: UploadHooks['beforeUpload'] = (rawFile) => {
   return rawFile.size < maxSize
 }
 const remove: UploadHooks['onRemove'] = (_uploadFile, uploadFiles) =>
-  (model.value = (Array.isArray(model.value) ? uploadFiles.map(it => it.url) : undefined) as MV)
+  (model.value = (
+    Array.isArray(model.value) ? uploadFiles.map((it) => it.url) : undefined
+  ) as MV)
 const success: UploadHooks['onSuccess'] = () =>
   (model.value = (
     Array.isArray(model.value) ? model.value.concat(url.value as MV) : url.value
   ) as MV)
-const preview: UploadHooks['onPreview'] = uploadFile => window.open(uploadFile.url)
+const preview: UploadHooks['onPreview'] = (uploadFile) =>
+  window.open(uploadFile.url)
 
 const isPlausibleMillisTimestamp = (s: string) => {
   if (!/^\d+$/.test(s)) return false
@@ -79,7 +84,8 @@ const fileList = computed(() =>
         sid = `${genFileId()}`
       }
       return { name, uid: Number(sid), url }
-    }))
+    }),
+)
 
 const locale = inject(X_LOCALE_CONFIG, undefined)
 const { t } = useLocale(locale)
@@ -96,23 +102,17 @@ const { t } = useLocale(locale)
       beforeUpload,
       onRemove: remove,
       onSuccess: success,
-      onPreview: preview
+      onPreview: preview,
     }"
     show-file-list
   >
     <slot>
-      <XButton
-        type="primary"
-        size="small"
-      >
+      <XButton type="primary" size="small">
         {{ t('el.uploadOss.placeholder') }}
       </XButton>
     </slot>
 
-    <template
-      v-if="'tip' in $slots"
-      #tip
-    >
+    <template v-if="'tip' in $slots" #tip>
       <slot name="tip" />
     </template>
   </XUpload>

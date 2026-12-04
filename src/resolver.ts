@@ -64,8 +64,7 @@ export default (options?: { advance?: boolean }): ComponentResolver[] => {
             name,
             sideEffects: XBasicResolve[name],
           }
-        }
-        else if (options?.advance && name in XAdvanceResolve) {
+        } else if (options?.advance && name in XAdvanceResolve) {
           return {
             from: '@pungfe/element/advance',
             name,

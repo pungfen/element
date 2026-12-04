@@ -1,5 +1,4 @@
 <script setup lang="tsx">
-
 const table = ref<ComponentExposed<typeof XTableRequest> | null>()
 
 const Content = () => (

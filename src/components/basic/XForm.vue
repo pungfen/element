@@ -25,9 +25,13 @@ const props = withDefaults(defineProps<XFormProps<D>>(), {
   validateOnRuleChange: undefined,
 })
 
-const formProps = computed(() => Object.fromEntries(
-  Object.entries(props).filter(([key]) => key !== 'content' && key !== 'data' && key !== 'model'),
-))
+const formProps = computed(() =>
+  Object.fromEntries(
+    Object.entries(props).filter(
+      ([key]) => key !== 'content' && key !== 'data' && key !== 'model',
+    ),
+  ),
+)
 
 const form = useTemplateRef('form')
 
@@ -37,23 +41,23 @@ provide(X_ELEMENT_IN_FORM, true)
 
 const validations = [] as XFormItemValidation[]
 provide(X_FORM_VALIDATIONS, validations)
-const validate = () => validations.every(item => item.validate())
-const clearValidate = () => validations.forEach(it => it.clearValidate())
+const validate = () => validations.every((item) => item.validate())
+const clearValidate = () => validations.forEach((it) => it.clearValidate())
 const resetFields = () => {
   clearValidate()
   form.value?.resetFields()
 }
 
-defineExpose({ clearValidate, data: computed(() => props.data), resetFields, validate })
+defineExpose({
+  clearValidate,
+  data: computed(() => props.data),
+  resetFields,
+  validate,
+})
 </script>
 
 <template>
-  <ElForm
-    ref="form"
-    v-bind="formProps"
-    :model="props.data"
-    @submit.prevent
-  >
+  <ElForm ref="form" v-bind="formProps" :model="props.data" @submit.prevent>
     <Content />
   </ElForm>
 </template>

@@ -22,10 +22,25 @@ export default defineConfig({
     Tailwindcss(),
     AutoImport({
       dirs: ['./src', './src/composables'],
-      imports: ['vue', '@vueuse/core', VueRouterAutoImports, { from: 'vue-component-type-helpers', imports: ['ComponentExposed'], type: true }],
+      imports: [
+        'vue',
+        '@vueuse/core',
+        VueRouterAutoImports,
+        {
+          from: 'vue-component-type-helpers',
+          imports: ['ComponentExposed'],
+          type: true,
+        },
+      ],
       resolvers: [ElementPlusResolver(), Element({ advance: true })],
     }),
-    Components({ resolvers: [IconsResolver({ enabledCollections: ['ep'] }), ElementPlusResolver(), Element({ advance: true })] }),
+    Components({
+      resolvers: [
+        IconsResolver({ enabledCollections: ['ep'] }),
+        ElementPlusResolver(),
+        Element({ advance: true }),
+      ],
+    }),
     Icons({ autoInstall: true }),
     VueDevTools(),
     {
@@ -36,29 +51,33 @@ export default defineConfig({
           const url = `${req.method?.toUpperCase() ?? 'GET'} ${req.url}`
           switch (url) {
             case 'GET /api/user':
-              res.end(JSON.stringify(Mock.mock({
-                'confirmations': [],
-                'data|20': [
-                  {
-                    'address': '@province @city',
-                    'age': '@integer(1, 80)',
-                    'comment': '@csentence',
-                    'id|+1': 1,
-                    'name': '@cname',
-                    'preparedDatetime': `@datetime('yyyy-MM-dd HH:mm:ss')`,
-                    'sex': {
-                      code: '@string("MW")',
-                      message: '@string("男女")',
-                      type: '',
+              res.end(
+                JSON.stringify(
+                  Mock.mock({
+                    confirmations: [],
+                    'data|20': [
+                      {
+                        address: '@province @city',
+                        age: '@integer(1, 80)',
+                        comment: '@csentence',
+                        'id|+1': 1,
+                        name: '@cname',
+                        preparedDatetime: `@datetime('yyyy-MM-dd HH:mm:ss')`,
+                        sex: {
+                          code: '@string("MW")',
+                          message: '@string("男女")',
+                          type: '',
+                        },
+                      },
+                    ],
+                    errors: [],
+                    meta: {
+                      sessionKeys: [],
                     },
-                  },
-                ],
-                'errors': [],
-                'meta': {
-                  sessionKeys: [],
-                },
-                'warnings': [],
-              })))
+                    warnings: [],
+                  }),
+                ),
+              )
               break
             case 'GET /api/user/:userId':
               break

@@ -39,8 +39,5 @@ if (formItemValidation?.required) {
 </script>
 
 <template>
-  <ElCheckbox
-    v-bind="{ disabled }"
-    v-model="model"
-  />
+  <ElCheckbox v-bind="{ disabled }" v-model="model" />
 </template>

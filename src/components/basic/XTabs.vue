@@ -21,7 +21,7 @@ export interface XTabsProps {
 }
 
 const { addable, editable, tabPosition, type } = defineProps<XTabsProps>()
-defineSlots<{ addIcon: () => VNodeChild, default: () => VNodeChild }>()
+defineSlots<{ addIcon: () => VNodeChild; default: () => VNodeChild }>()
 
 defineEmits<XTabsEvents<V>>()
 
@@ -30,7 +30,7 @@ provide(X_ELEMENT_IN_TABS, true)
 
 const modelUpdateHook = createEventHook()
 provide(X_TABS_MODEL_UPDATE_HOOK, modelUpdateHook)
-modelUpdateHook.on(value => (model.value = value))
+modelUpdateHook.on((value) => (model.value = value))
 </script>
 
 <template>
@@ -43,10 +43,7 @@ modelUpdateHook.on(value => (model.value = value))
   >
     <slot />
 
-    <template
-      v-if="'addIcon' in $slots"
-      #add-icon
-    >
+    <template v-if="'addIcon' in $slots" #add-icon>
       <slot name="addIcon" />
     </template>
   </ElTabs>

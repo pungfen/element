@@ -6,10 +6,13 @@ import { useDebounceFn } from '@vueuse/core'
 import { XSelect, type XSelectEvents, type XSelectProps } from '@/basic'
 
 export interface XSelectRequestEvents<PT, QR, V> extends XSelectEvents<V> {
-  prepare: [parameters: { path: PT, query: QR }, input?: string]
+  prepare: [parameters: { path: PT; query: QR }, input?: string]
 }
 
-export interface XSelectRequestProps<U, PT, QR, D, V> extends Omit<XSelectProps<D, V>, 'supplement'> {
+export interface XSelectRequestProps<U, PT, QR, D, V> extends Omit<
+  XSelectProps<D, V>,
+  'supplement'
+> {
   request: () => {
     data: Ref<D[]>
     execute: () => PromiseLike<unknown>
@@ -21,7 +24,12 @@ export interface XSelectRequestProps<U, PT, QR, D, V> extends Omit<XSelectProps<
   supplement?: (lacks: V[], url: U) => D[] | PromiseLike<D[]>
 }
 
-const { disabled = undefined, multiple = undefined, request, supplement } = defineProps<XSelectRequestProps<U, PT, QR, D, V>>()
+const {
+  disabled = undefined,
+  multiple = undefined,
+  request,
+  supplement,
+} = defineProps<XSelectRequestProps<U, PT, QR, D, V>>()
 
 const emit = defineEmits<XSelectRequestEvents<PT, QR, V>>()
 
@@ -60,7 +68,7 @@ defineExpose({ data, execute, path, query, search, url })
       disabled: disabled,
       loading: isFetching || loading,
       multiple,
-      size
+      size,
     }"
     v-model="model"
     @blur="$emit('blur', $event)"

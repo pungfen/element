@@ -11,9 +11,9 @@ const Content = () => (
   <XDatePicker
     end={end.value}
     modelValue={model.value}
-    onUpdate:end={value => end.value = value}
-    onUpdate:modelValue={value => model.value = value}
-    onUpdate:start={value => start.value = value}
+    onUpdate:end={(value) => (end.value = value)}
+    onUpdate:modelValue={(value) => (model.value = value)}
+    onUpdate:start={(value) => (start.value = value)}
     start={start.value}
     type={type.value}
     valueFormat={valueFormat.value}
@@ -60,6 +60,5 @@ const Content = () => (
     <ElText>end: {{ end }}</ElText>
 
     <Content />
-
   </ElSpace>
 </template>

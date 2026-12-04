@@ -21,11 +21,7 @@ const Content = () => content?.({ data: (data ?? {}) as D })
 <template>
   <div class="flex-1 overflow-hidden">
     <ElScrollbar>
-      <XForm
-        ref="form"
-        v-bind="$props"
-        :content="Content"
-      />
+      <XForm ref="form" v-bind="$props" :content="Content" />
     </ElScrollbar>
   </div>
 </template>

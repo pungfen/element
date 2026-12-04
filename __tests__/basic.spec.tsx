@@ -72,25 +72,34 @@ describe('XDatePicker.vue', () => {
 
     // expect(wrapper.classes('el-date-editor')).toBe(true)
 
-    await wrapper.setProps({ modelValue: useDateFormat(useNow(), 'YYYY-MM-DD').value })
+    await wrapper.setProps({
+      modelValue: useDateFormat(useNow(), 'YYYY-MM-DD').value,
+    })
     expect(wrapper.findComponent(XDatePicker).exists()).toBe(true)
   })
 
   test('model', async () => {
     const wrapper = mount(XDatePicker)
 
-    await wrapper.setProps({ 'onUpdate:modelValue': modelValue => wrapper.setProps({ modelValue }), 'valueFormat': 'YYYY-MM-DD' })
+    await wrapper.setProps({
+      'onUpdate:modelValue': (modelValue) => wrapper.setProps({ modelValue }),
+      valueFormat: 'YYYY-MM-DD',
+    })
 
     const input = wrapper.find('input')
     await input.setValue(useDateFormat(useNow(), 'YYYY-MM-DD').value)
-    expect(wrapper.props('modelValue')).toBe(useDateFormat(useNow(), 'YYYY-MM-DD').value)
+    expect(wrapper.props('modelValue')).toBe(
+      useDateFormat(useNow(), 'YYYY-MM-DD').value,
+    )
   })
 })
 
 describe.todo('XForm.vue', () => {
   describe('infrastructure', () => {
     test('render', () => {
-      const wrapper = mount(() => <XForm content={() => <XFormItem content={() => <XButton />} />} />)
+      const wrapper = mount(() => (
+        <XForm content={() => <XFormItem content={() => <XButton />} />} />
+      ))
       expect(wrapper.findComponent(XButton).exists()).toBe(true)
     })
   })

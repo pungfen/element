@@ -17,14 +17,8 @@ const visible = defineModel<boolean>()
 </script>
 
 <template>
-  <ElPopover
-    v-bind="props"
-    v-model="visible"
-  >
-    <template
-      v-if="'reference' in $slots"
-      #reference
-    >
+  <ElPopover v-bind="props" v-model="visible">
+    <template v-if="'reference' in $slots" #reference>
       <slot name="reference" />
     </template>
 

@@ -31,7 +31,7 @@ export interface XFormItemValidation {
 
 const { content, label, required, validator } = defineProps<XFormItemProps>()
 
-defineSlots<{ default: () => VNodeChild, label: () => VNodeChild }>()
+defineSlots<{ default: () => VNodeChild; label: () => VNodeChild }>()
 
 const validations = inject(X_FORM_VALIDATIONS, undefined)
 const inTabs = inject(X_ELEMENT_IN_TABS, undefined)
@@ -61,14 +61,14 @@ const validation: XFormItemValidation = {
 provide(X_FORM_ITEM_VALIDATION, validation)
 
 onMounted(() => {
-  const exist = validations?.some(it => it.id === id)
+  const exist = validations?.some((it) => it.id === id)
   if (!exist) {
     validations?.push(validation)
   }
 })
 
 onUnmounted(() => {
-  const index = validations?.findIndex(it => it.id === id)
+  const index = validations?.findIndex((it) => it.id === id)
   if (index && index > -1) {
     validations?.splice(index, 1)
   }
@@ -78,19 +78,12 @@ const Content = () => content?.()
 </script>
 
 <template>
-  <ElFormItem
-    :label="label"
-    :required="required"
-    :error="error"
-  >
+  <ElFormItem :label="label" :required="required" :error="error">
     <slot>
       <Content />
     </slot>
 
-    <template
-      v-if="'label' in $slots"
-      #label
-    >
+    <template v-if="'label' in $slots" #label>
       <slot name="label" />
     </template>
   </ElFormItem>

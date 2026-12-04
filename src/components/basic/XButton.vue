@@ -32,10 +32,7 @@ defineEmits<{ click: [e: MouseEvent] }>()
 </script>
 
 <template>
-  <ElButton
-    v-bind="props"
-    @click="$emit('click', $event)"
-  >
+  <ElButton v-bind="props" @click="$emit('click', $event)">
     <slot />
   </ElButton>
 </template>

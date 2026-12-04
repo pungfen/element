@@ -7,10 +7,13 @@ import { computed, useTemplateRef } from 'vue'
 import { XForm, type XFormProps } from '@/basic'
 
 export interface XFormRequestEvents<PT, QR> {
-  prepare: [parameters: { path: PT, query: QR }]
+  prepare: [parameters: { path: PT; query: QR }]
 }
 
-export interface XFormRequestProps<U, PT, QR, D> extends Omit<XFormProps<D>, 'data' | 'disabled'> {
+export interface XFormRequestProps<U, PT, QR, D> extends Omit<
+  XFormProps<D>,
+  'data' | 'disabled'
+> {
   content?: (scope: { data: D }) => VNodeChild
   disabled?: ((scope: { data: D }) => boolean) | boolean
   request: () => {
@@ -36,7 +39,10 @@ const _init = JSON.stringify(data.value)
 
 const _disabled = computed(
   () =>
-    isFetching.value || (typeof disabled === 'function' ? disabled({ data: data.value }) : disabled),
+    isFetching.value ||
+    (typeof disabled === 'function'
+      ? disabled({ data: data.value })
+      : disabled),
 )
 
 const form = useTemplateRef('form')
@@ -72,7 +78,7 @@ defineExpose({ clearValidate, data, reset, resetFields, search, url, validate })
       labelPosition,
       labelSuffix,
       labelWidth,
-      content: _content
+      content: _content,
     }"
   />
 </template>

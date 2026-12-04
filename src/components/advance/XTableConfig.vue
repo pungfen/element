@@ -4,24 +4,40 @@ import type { Ref, VNodeChild } from 'vue'
 import { Rank, Setting } from '@element-plus/icons-vue'
 import { useArrayFilter, useArrayMap } from '@vueuse/core'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
-import { ElPopover, ElScrollbar, ElSwitch, ElText, useLocale } from 'element-plus'
+import {
+  ElPopover,
+  ElScrollbar,
+  ElSwitch,
+  ElText,
+  useLocale,
+} from 'element-plus'
 import { inject, nextTick, ref } from 'vue'
 
 import type { TableColumnField } from '@/types'
 
-import { XTableFlex, type XTableFlexEvents, type XTableFlexProps } from '@/advance'
+import {
+  XTableFlex,
+  type XTableFlexEvents,
+  type XTableFlexProps,
+} from '@/advance'
 import { type DefaultRow, XButton, type XTableColumnProps } from '@/basic'
 import { X_LOCALE_CONFIG } from '@/constants'
 
-export interface XTableConfigColumnsProps<D> extends Omit<XTableColumnProps<D>, 'content'> {
-  content?: (scope: { index: number, row: D }) => VNodeChild
+export interface XTableConfigColumnsProps<D> extends Omit<
+  XTableColumnProps<D>,
+  'content'
+> {
+  content?: (scope: { index: number; row: D }) => VNodeChild
 }
 
 export interface XTableConfigEvents<D> extends XTableFlexEvents<D> {
   rowClick: [row: D]
 }
 
-export interface XTableConfigProps<D extends DefaultRow> extends Omit<XTableFlexProps<D>, 'columns' | 'data' | 'showOverflowTooltip'> {
+export interface XTableConfigProps<D extends DefaultRow> extends Omit<
+  XTableFlexProps<D>,
+  'columns' | 'data' | 'showOverflowTooltip'
+> {
   config: Record<string, XTableConfigColumnsProps<D>>
   data?: D[]
   fields: () => {
@@ -35,7 +51,7 @@ const { config, data, fields } = defineProps<XTableConfigProps<D>>()
 const emit = defineEmits<XTableConfigEvents<D>>()
 
 const { data: fieldsData, loading, update } = fields()
-const visibleColumns = useArrayFilter(fieldsData, it => it.visible)
+const visibleColumns = useArrayFilter(fieldsData, (it) => it.visible)
 
 const columns = useArrayMap(visibleColumns, (it) => {
   const _config = config[it.code]
@@ -70,7 +86,7 @@ const T = () => (
     columns={columns.value}
     data={data}
     onHeaderDragend={(newWidth, _oldWidth, column) => {
-      const item = fieldsData.value.find(it => it.code === column.columnKey)
+      const item = fieldsData.value.find((it) => it.code === column.columnKey)
       if (item) {
         item.width = newWidth
         nextTick(() => {
@@ -78,25 +94,36 @@ const T = () => (
         })
       }
     }}
-    onRowClick={row => emit('rowClick', row)}
-    onScroll={data => emit('scroll', data)}
+    onRowClick={(row) => emit('rowClick', row)}
+    onScroll={(data) => emit('scroll', data)}
     showOverflowTooltip
   />
 )
 
 const S = () => (
-  <ElPopover popper-class="shadow-xl bg-(--el-bg-color)" trigger="click" width="auto">
+  <ElPopover
+    popper-class='shadow-xl bg-(--el-bg-color)'
+    trigger='click'
+    width='auto'
+  >
     {{
       default: () => (
-        <div class="flex flex-col gap-2">
-          <ElText size="large">{t('el.common.tableConfigTitle')}</ElText>
+        <div class='flex flex-col gap-2'>
+          <ElText size='large'>{t('el.common.tableConfigTitle')}</ElText>
           <ElScrollbar max-height={500}>
-            <div class="flex flex-col divide-y divide-[#f2f6fc]" ref={sortable}>
-              {() => fieldsData.value.map(
-                it => (
-                  <div class="flex w-50 items-center gap-2 py-2">
-                    <XButton class="cursor-grab" disabled={false} icon={Rank} size="small" text type="primary" />
-                    <ElText class="flex-1 text-ellipsis">{it.label}</ElText>
+            <div class='flex flex-col divide-y divide-[#f2f6fc]' ref={sortable}>
+              {() =>
+                fieldsData.value.map((it) => (
+                  <div class='flex w-50 items-center gap-2 py-2'>
+                    <XButton
+                      class='cursor-grab'
+                      disabled={false}
+                      icon={Rank}
+                      size='small'
+                      text
+                      type='primary'
+                    />
+                    <ElText class='flex-1 text-ellipsis'>{it.label}</ElText>
                     <ElSwitch
                       disabled={false}
                       modelValue={it.visible}
@@ -106,16 +133,23 @@ const S = () => (
                           update(fieldsData.value)
                         })
                       }}
-                      size="small"
+                      size='small'
                     />
                   </div>
-                ),
-              )}
+                ))
+              }
             </div>
           </ElScrollbar>
         </div>
       ),
-      reference: () => <XButton class="absolute top-0 right-0 z-1000" disabled={false} icon={Setting} text />,
+      reference: () => (
+        <XButton
+          class='absolute top-0 right-0 z-1000'
+          disabled={false}
+          icon={Setting}
+          text
+        />
+      ),
     }}
   </ElPopover>
 )
@@ -124,7 +158,10 @@ defineExpose({ data })
 </script>
 
 <template>
-  <div v-loading="loading" class="relative flex flex-1 flex-col gap-2 overflow-hidden">
+  <div
+    v-loading="loading"
+    class="relative flex flex-1 flex-col gap-2 overflow-hidden"
+  >
     <S />
 
     <T />
