@@ -1,7 +1,6 @@
 <script setup lang="tsx" generic="D extends DefaultRow">
 import type { Ref, VNodeChild } from 'vue'
 
-import { Rank, Setting } from '@element-plus/icons-vue'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 import {
   ElPopover,
@@ -116,7 +115,7 @@ const S = () => (
                     <XButton
                       class='cursor-grab'
                       disabled={false}
-                      icon={Rank}
+                      icon={IEpRank}
                       size='small'
                       text
                       type='primary'
@@ -144,7 +143,7 @@ const S = () => (
         <XButton
           class='absolute top-0 right-0 z-1000'
           disabled={false}
-          icon={Setting}
+          icon={IEpSetting}
           text
         />
       ),

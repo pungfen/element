@@ -1,8 +1,6 @@
 <script setup lang="tsx" generic="U, PT, QR, D extends DefaultRow">
 import type { Ref, VNodeChild } from 'vue'
 
-import { Rank, Setting } from '@element-plus/icons-vue'
-import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 import {
   ElFormItem,
   ElPopover,
@@ -12,7 +10,7 @@ import {
   ElText,
   useLocale,
 } from 'element-plus'
-import { ComponentExposed } from 'vue-component-type-helpers'
+import { type ComponentExposed } from 'vue-component-type-helpers'
 
 import type { Paging, TableColumnField } from '@/types'
 
@@ -257,7 +255,7 @@ const S = () => (
                     <XButton
                       class='cursor-grab'
                       disabled={false}
-                      icon={Rank}
+                      icon={IEpRank}
                       size='small'
                       text
                       type='primary'
@@ -285,7 +283,7 @@ const S = () => (
         <XButton
           class='absolute top-0 right-0 z-1000'
           disabled={false}
-          icon={Setting}
+          icon={IEpSetting}
           text
         />
       ),

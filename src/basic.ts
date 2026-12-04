@@ -1,6 +1,8 @@
 import XButton from '@/components/basic/XButton.vue'
 import XCascader from '@/components/basic/XCascader.vue'
 import XCheckbox from '@/components/basic/XCheckbox.vue'
+import XCollapse from '@/components/basic/XCollapse.vue'
+import XCollapseItem from '@/components/basic/XCollapseItem.vue'
 import XConfigProvider from '@/components/basic/XConfigProvider.vue'
 import XDatePicker from '@/components/basic/XDatePicker.vue'
 import XDialog from '@/components/basic/XDialog.vue'
@@ -20,6 +22,8 @@ export {
   XButton,
   XCascader,
   XCheckbox,
+  XCollapse,
+  XCollapseItem,
   XConfigProvider,
   XDatePicker,
   XDialog,

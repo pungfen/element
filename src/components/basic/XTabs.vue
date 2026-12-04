@@ -1,7 +1,6 @@
 <script setup lang="tsx" generic="V extends string | number">
 import type { TabsProps } from 'element-plus'
 
-import { createEventHook } from '@vueuse/core'
 import { ElTabs } from 'element-plus'
 import { type VNodeChild } from 'vue'
 
