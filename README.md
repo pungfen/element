@@ -90,7 +90,10 @@ import { zhCn } from '@pungfe/element/locales'
 使用 [unplugin-vue-components](https://github.com/antfu/unplugin-vue-components) 时，可引入解析器，自动处理组件与 Element Plus 样式副作用：
 
 ```ts
-import ElementResolver from '@pungfe/element/resolver'
+import {
+  XAdvanceResolver,
+  XBasicResolver,
+} from '@pungfe/element/resolver'
 import Components from 'unplugin-vue-components/vite'
 
 // vite.config.ts 示例
@@ -98,16 +101,16 @@ export default defineConfig({
   plugins: [
     Components({
       resolvers: [
-        ElementResolver(),
+        XBasicResolver(),
         // 若使用进阶组件：
-        // ElementResolver({ advance: true })
+        XAdvanceResolver(),
       ],
     }),
   ],
 })
 ```
 
-模板中直接使用 `XButton`、`XTable` 等即可；进阶组件解析需 `ElementResolver({ advance: true })`。
+模板中直接使用 `XButton`、`XTable` 等即可；使用进阶组件时需同时配置 `XAdvanceResolver()`。
 
 ## 子路径导出
 
