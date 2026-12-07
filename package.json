@@ -85,7 +85,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/cz-commitlint": "^21.3.0",
-    "@eslint/json": "^2.1.1",
+    "@eslint/json": "^2.1.2",
     "@iconify-json/ep": "^1.2.4",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@tailwindcss/vite": "catalog:",
@@ -104,7 +104,7 @@
     "happy-dom": "catalog:",
     "jsdom": "^31.0.1",
     "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "simple-git-hooks": "^2.14.0",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
@@ -129,7 +129,7 @@
     "commit-msg": "pnpm commitlint --edit \"$1\""
   },
   "lint-staged": {
-    "*": "eslint --fix"
+    "*": "pnpm lint:fix"
   },
   "commitlint": {
     "extends": [
