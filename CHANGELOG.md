@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 1.0.0
+
+### Major Changes
+
+- a61fdcc: Split the resolver into `XBasicResolver` and `XAdvanceResolver`, replacing the default export and its `advance` option.
+
 ## 0.10.2
 
 ### Patch Changes
