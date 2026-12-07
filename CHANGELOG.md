@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 0.10.1
+
+### Patch Changes
+
+- 9d3c19c: set XDialog default props
+
 ## 0.10.0
 
 ### Minor Changes
