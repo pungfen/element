@@ -11,6 +11,10 @@ const XBasicResolve: Record<string, string[]> = {
   ],
   XCascader: [...base, 'element-plus/es/components/cascader/style/css'],
   XCheckbox: [...base, 'element-plus/es/components/checkbox/style/css'],
+  XCollapse: [
+    ...base,
+    'element-plus/es/components/collapse-transition/style/css',
+  ],
   XConfigProvider: [],
   XDatePicker: [
     ...base,

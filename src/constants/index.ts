@@ -43,3 +43,5 @@ export const X_TAB_PANE_NAME: InjectionKey<number | string | undefined> =
 export const X_TABS_MODEL_UPDATE_HOOK: InjectionKey<EventHook> = Symbol(
   'X_TABS_MODEL_UPDATE_HOOK',
 )
+
+export const X_COLLAPSE_ITEM_UPDATE_HOOK = Symbol('X_COLLAPSE_ITEM_UPDATE_HOOK')

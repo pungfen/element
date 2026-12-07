@@ -10,17 +10,7 @@ export interface XFormProps<D> extends FormProps {
   data?: D
 }
 
-const props = withDefaults(defineProps<XFormProps<D>>(), {
-  disabled: undefined,
-  hideRequiredAsterisk: undefined,
-  inline: undefined,
-  inlineMessage: undefined,
-  scrollIntoViewOptions: undefined,
-  scrollToError: undefined,
-  showMessage: undefined,
-  statusIcon: undefined,
-  validateOnRuleChange: undefined,
-})
+const props = defineProps<XFormProps<D>>()
 
 const formProps = computed(() =>
   Object.fromEntries(

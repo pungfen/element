@@ -1,7 +1,5 @@
 <script setup lang="tsx">
-import { ElPopconfirm, useLocale } from 'element-plus'
-
-import { XButton, type XButtonProps } from '@/basic'
+import { type XButtonProps } from '@/basic'
 
 export interface XButtonConfirmProps extends XButtonProps {
   title?: string
