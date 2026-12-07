@@ -5,7 +5,12 @@ import { type DialogProps, ElDialog } from 'element-plus'
 
 export type XDialogProps = Omit<DialogProps, 'modelValue'>
 
-const props = defineProps<XDialogProps>()
+const props = withDefaults(defineProps<XDialogProps>(), {
+  closeOnClickModal: true,
+  closeOnPressEscape: true,
+  modal: true,
+  showClose: true,
+})
 
 defineSlots<{
   default?: () => VNodeChild
