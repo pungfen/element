@@ -4,11 +4,6 @@ const base = ['element-plus/es/components/base/style/css']
 
 const XBasicResolve: Record<string, string[]> = {
   XButton: [...base, 'element-plus/es/components/button/style/css'],
-  XButtonPopconfirm: [
-    ...base,
-    'element-plus/es/components/button/style/css',
-    'element-plus/es/components/popconfirm/style/css',
-  ],
   XCascader: [...base, 'element-plus/es/components/cascader/style/css'],
   XCheckbox: [...base, 'element-plus/es/components/checkbox/style/css'],
   XCollapse: [
@@ -41,7 +36,10 @@ const XBasicResolve: Record<string, string[]> = {
 
 const XAdvanceResolve: Record<string, string[]> = {
   XButtonAsync: [...XBasicResolve.XButton],
-  XButtonConfirm: [...XBasicResolve.XButton],
+  XButtonConfirm: [
+    ...XBasicResolve.XButton,
+    'element-plus/es/components/popconfirm/style/css',
+  ],
   XCascaderRequest: [...XBasicResolve.XCascader],
   XFormFlex: [...XBasicResolve.XForm],
   XFormRequest: [...XBasicResolve.XForm],
@@ -59,25 +57,32 @@ const XAdvanceResolve: Record<string, string[]> = {
   XUploadOss: [...XBasicResolve.XUpload],
 }
 
-export default (options?: { advance?: boolean }): ComponentResolver[] => {
-  return [
-    {
-      resolve: (name) => {
-        if (name in XBasicResolve) {
-          return {
-            from: '@pungfe/element/basic',
-            name,
-            sideEffects: XBasicResolve[name],
-          }
-        } else if (options?.advance && name in XAdvanceResolve) {
-          return {
-            from: '@pungfe/element/advance',
-            name,
-            sideEffects: XAdvanceResolve[name],
-          }
+export const XBasicResolver = (): ComponentResolver[] => [
+  {
+    resolve: (name) => {
+      if (name in XBasicResolve) {
+        return {
+          from: '@pungfe/element/basic',
+          name,
+          sideEffects: XBasicResolve[name],
         }
-      },
-      type: 'component',
+      }
     },
-  ]
-}
+    type: 'component',
+  },
+]
+
+export const XAdvanceResolver = (): ComponentResolver[] => [
+  {
+    resolve: (name) => {
+      if (name in XAdvanceResolve) {
+        return {
+          from: '@pungfe/element/advance',
+          name,
+          sideEffects: XAdvanceResolve[name],
+        }
+      }
+    },
+    type: 'component',
+  },
+]
