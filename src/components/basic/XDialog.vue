@@ -8,6 +8,7 @@ export type XDialogProps = Omit<DialogProps, 'modelValue'>
 const props = withDefaults(defineProps<XDialogProps>(), {
   closeOnClickModal: true,
   closeOnPressEscape: true,
+  lockScroll: true,
   modal: true,
   showClose: true,
 })

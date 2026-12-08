@@ -1,5 +1,9 @@
 <script setup lang="tsx">
+import { useDebounceFn } from '@vueuse/core'
+import { computed, inject } from 'vue'
+
 import { type XButtonProps } from '@/basic'
+import { X_ELEMENT_IN_TABLE } from '@/constants'
 
 export interface XButtonAsyncProps extends XButtonProps {
   action?: () => PromiseLike<unknown> | unknown

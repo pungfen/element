@@ -1,5 +1,9 @@
 <script setup lang="tsx">
+import { useLocale } from 'element-plus'
+import { computed, inject } from 'vue'
+
 import { type XButtonProps } from '@/basic'
+import { X_ELEMENT_IN_TABLE, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XButtonConfirmProps extends XButtonProps {
   title?: string

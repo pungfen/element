@@ -1,11 +1,11 @@
 <script setup lang="tsx" generic="D, V, MV extends V | V[]">
-import type {
-  CascaderComponentProps,
-  CascaderNodeValue,
-  CascaderOption,
+import {
+  type CascaderComponentProps,
+  type CascaderNodeValue,
+  type CascaderOption,
+  useLocale,
 } from 'element-plus'
-
-import { ElCascader, useLocale } from 'element-plus'
+import { computed, inject } from 'vue'
 
 import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 

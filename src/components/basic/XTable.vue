@@ -1,12 +1,24 @@
 <script setup lang="tsx" generic="D extends DefaultRow">
-import type {
-  ScrollbarInstance,
-  TableColumnCtx,
-  TableProps,
+import {
+  ElTable,
+  ElTableColumn,
+  type ScrollbarInstance,
+  type TableColumnCtx,
+  type TableInstance,
+  type TableProps,
 } from 'element-plus'
-import type { CSSProperties, VNode, VNodeChild } from 'vue'
+import {
+  computed,
+  type CSSProperties,
+  defineComponent,
+  provide,
+  ref,
+  type VNode,
+  type VNodeChild,
+} from 'vue'
 
-import { ElTable, ElTableColumn } from 'element-plus'
+import { useXConfig } from '@/composables/useXConfig'
+import { X_ELEMENT_IN_TABLE } from '@/constants'
 
 export type DefaultRow = Record<PropertyKey, unknown>
 export interface XTableColumnProps<D> {
@@ -94,7 +106,7 @@ const {
 } = defineProps<XTableProps<D>>()
 defineEmits<XTableEvents<D>>()
 
-const table = useTemplateRef('table')
+const table = ref<null | TableInstance>()
 
 defineExpose({
   clearSelection: () => table.value?.clearSelection(),

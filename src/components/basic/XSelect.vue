@@ -1,9 +1,18 @@
 <script setup lang="tsx" generic="D, V, MV extends V | V[]">
-import type { SelectProps } from 'element-plus'
-import type { FunctionalComponent, Ref, VNode } from 'vue'
-
 import { useArrayMap } from '@vueuse/core'
+import { type SelectProps } from 'element-plus'
 import { ElOption, ElSelect, useLocale } from 'element-plus'
+import {
+  computed,
+  type FunctionalComponent,
+  inject,
+  ref,
+  type Ref,
+  type VNode,
+  watch,
+} from 'vue'
+
+import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XSelectEvents<V> {
   blur: [e: FocusEvent]

@@ -1,9 +1,9 @@
-import type { EventHook } from '@vueuse/core'
-import type { Language } from 'element-plus/es/locale'
-import type { InjectionKey, Ref } from 'vue'
+import { type EventHook } from '@vueuse/core'
+import { type Language } from 'element-plus/es/locale'
+import { type InjectionKey, type Ref } from 'vue'
 
-import type { XFormItemValidation } from '@/components/basic/XFormItem.vue'
-import type { ElementConfig } from '@/types'
+import { type XFormItemValidation } from '@/components/basic/XFormItem.vue'
+import { type ElementConfig } from '@/types'
 
 export const X_LOCALE_CONFIG: InjectionKey<Ref<Language>> =
   Symbol('X_LOCALE_CONFIG')

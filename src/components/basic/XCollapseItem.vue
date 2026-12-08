@@ -1,7 +1,9 @@
 <script setup lang="tsx" generic="T extends string | number | symbol">
-import { EventHookReturn } from '@vueuse/core'
+import { createEventHook, type EventHookReturn } from '@vueuse/core'
 import { ElCollapseTransition } from 'element-plus'
-import { KeepAlive, VNodeChild } from 'vue'
+import { inject, KeepAlive, ref, useId, VNodeChild } from 'vue'
+import IEpArrowRight from '~icons/ep/arrow-right'
+import IEpArrowUp from '~icons/ep/arrow-up'
 
 import XButton from './XButton.vue'
 import { X_COLLAPSE_ITEMS } from './XCollapse.vue'

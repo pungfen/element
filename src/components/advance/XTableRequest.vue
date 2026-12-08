@@ -1,7 +1,7 @@
 <script setup lang="tsx" generic="U, PT, QR, D extends DefaultRow">
-import type { TableColumnCtx } from 'element-plus'
-import type { CSSProperties, Ref, VNodeChild } from 'vue'
-
+import { useDebounceFn } from '@vueuse/core'
+import { type TableColumnCtx } from 'element-plus'
+import { type CSSProperties, type Ref, ref, type VNodeChild } from 'vue'
 import { ComponentExposed } from 'vue-component-type-helpers'
 
 import type { Paging } from '@/types'
@@ -13,7 +13,10 @@ import {
 } from '@/advance'
 import { type DefaultRow, XPagination, type XTableColumnProps } from '@/basic'
 
-export interface XTableRequestColumnsProps<D> extends XTableColumnProps<D> {
+export interface XTableRequestColumnsProps<D> extends Omit<
+  XTableColumnProps<D>,
+  'content'
+> {
   content?: (scope: { index: number; row: D }) => VNodeChild
 }
 

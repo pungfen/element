@@ -1,8 +1,8 @@
 <script setup lang="tsx">
-import type { ConfigProviderProps } from 'element-plus'
+import { type ConfigProviderProps, ElConfigProvider } from 'element-plus'
+import { computed, provide } from 'vue'
 
-import { ElConfigProvider } from 'element-plus'
-
+import { X_LOCALE_CONFIG } from '@/constants'
 import { zhCn } from '@/locales'
 
 const { locale } = defineProps<XConfigProviderProps>()

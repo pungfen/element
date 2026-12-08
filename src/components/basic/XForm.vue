@@ -1,7 +1,8 @@
 <script setup lang="tsx" generic="D extends object">
-import type { VNodeChild } from 'vue'
+import { ElForm, type FormInstance, type FormProps } from 'element-plus'
+import { computed, provide, ref, type VNodeChild } from 'vue'
 
-import { ElForm, type FormProps } from 'element-plus'
+import { X_ELEMENT_IN_FORM, X_FORM_VALIDATIONS } from '@/constants'
 
 import type { XFormItemValidation } from './XFormItem.vue'
 
@@ -24,7 +25,7 @@ const formProps = computed(() =>
   ),
 )
 
-const form = useTemplateRef('form')
+const form = ref<FormInstance | null>()
 
 const Content = () => props.content?.({ data: (props.data ?? {}) as D })
 

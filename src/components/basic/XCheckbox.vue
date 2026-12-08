@@ -1,7 +1,13 @@
 <script setup lang="tsx">
-import type { CheckboxProps, CheckboxValueType } from 'element-plus'
+import {
+  type CheckboxProps,
+  type CheckboxValueType,
+  ElCheckbox,
+  useLocale,
+} from 'element-plus'
+import { inject } from 'vue'
 
-import { ElCheckbox, useLocale } from 'element-plus'
+import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XCheckboxProps {
   disabled?: boolean

@@ -1,8 +1,10 @@
 <script setup lang="tsx" generic="MV extends string | number">
 import type { InputProps } from 'element-plus'
-import type { VNode } from 'vue'
 
 import { ElInput, useLocale } from 'element-plus'
+import { inject, type VNodeChild } from 'vue'
+
+import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XInputProps {
   autocomplete?: InputProps['autocomplete']
@@ -19,10 +21,10 @@ export interface XInputProps {
 
 const { disabled = undefined } = defineProps<XInputProps>()
 defineSlots<{
-  append: () => VNode
-  prefix: () => VNode
-  prepend: () => VNode
-  suffix: () => VNode
+  append: () => VNodeChild
+  prefix: () => VNodeChild
+  prepend: () => VNodeChild
+  suffix: () => VNodeChild
 }>()
 const emit = defineEmits<{
   blur: [e: FocusEvent]

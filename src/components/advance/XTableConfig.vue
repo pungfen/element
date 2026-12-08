@@ -1,6 +1,5 @@
 <script setup lang="tsx" generic="D extends DefaultRow">
-import type { Ref, VNodeChild } from 'vue'
-
+import { useArrayFilter, useArrayMap } from '@vueuse/core'
 import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 import {
   ElPopover,
@@ -9,6 +8,9 @@ import {
   ElText,
   useLocale,
 } from 'element-plus'
+import { inject, nextTick, type Ref, ref, type VNodeChild } from 'vue'
+import IEpRank from '~icons/ep/rank'
+import IEpSetting from '~icons/ep/setting'
 
 import type { TableColumnField } from '@/types'
 

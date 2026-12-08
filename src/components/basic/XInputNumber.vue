@@ -1,8 +1,10 @@
 <script setup lang="tsx">
 import type { InputNumberProps } from 'element-plus'
-import type { VNode } from 'vue'
 
 import { ElInputNumber, useLocale } from 'element-plus'
+import { inject, type VNodeChild } from 'vue'
+
+import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
 export interface XInputNumberProps {
   align?: InputNumberProps['align']
@@ -21,8 +23,8 @@ export interface XInputNumberProps {
 const { disabled = undefined } = defineProps<XInputNumberProps>()
 
 defineSlots<{
-  prefix: () => VNode
-  suffix: () => VNode
+  prefix: () => VNodeChild
+  suffix: () => VNodeChild
 }>()
 
 const emit = defineEmits<{
