@@ -16,10 +16,12 @@ export interface XCollapseItemContext {
 }
 
 export interface XCollapseItemProps<T> {
+  bodyClass?: string
+  headerClass?: string
   value?: T
 }
 
-defineProps<XCollapseItemProps<T>>()
+const { headerClass } = defineProps<XCollapseItemProps<T>>()
 
 const slots = defineSlots<{
   default?: () => VNodeChild
@@ -40,14 +42,15 @@ const Content = () => (
   <div>
     <div class='flex items-center gap-2'>
       <div
-        class='cursor-pointer select-none flex-1 overflow-hidden'
-        onClick={() => {
-          active.value = !active.value
-        }}
+        class={[
+          'cursor-pointer select-none flex-1 overflow-hidden',
+          headerClass,
+        ]}
+        onClick={() => (active.value = !active.value)}
       >
         {slots.header?.()}
       </div>
-      <XButton icon={active.value ? IEpArrowUp : IEpArrowRight}>
+      <XButton icon={active.value ? IEpArrowUp : IEpArrowRight} plain text>
         {active.value ? '收起' : '展开'}
       </XButton>
     </div>

@@ -1,80 +1,56 @@
 <script setup lang="tsx">
-import type { InputNumberProps } from 'element-plus'
-
-import { ElInputNumber, useLocale } from 'element-plus'
+import { ElInputNumber, type InputNumberProps, useLocale } from 'element-plus'
 import { inject, type VNodeChild } from 'vue'
 
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
+import { useFormItemValidation } from '@/composables/useFormItemValidation'
+import { X_LOCALE_CONFIG } from '@/constants'
 
-export interface XInputNumberProps {
-  align?: InputNumberProps['align']
-  controls?: InputNumberProps['controls']
-  disabled?: InputNumberProps['disabled']
-  inputmode?: InputNumberProps['inputmode']
-  max?: InputNumberProps['max']
-  min?: InputNumberProps['min']
-  placeholder?: InputNumberProps['placeholder']
-  precision?: InputNumberProps['precision']
-  size?: InputNumberProps['size']
-  step?: InputNumberProps['step']
-  stepStrictly?: InputNumberProps['stepStrictly']
+export type XInputNumberEmits = {
+  blur: [e: FocusEvent]
+  change: [cur?: number, prev?: number]
+  focus: [e: FocusEvent]
 }
-
-const { disabled = undefined } = defineProps<XInputNumberProps>()
-
-defineSlots<{
+export type XInputNumberProps = InputNumberProps
+export type XInputNumberSlots = {
   prefix: () => VNodeChild
   suffix: () => VNodeChild
-}>()
+}
 
-const emit = defineEmits<{
-  blur: [e: FocusEvent]
-  focus: [e: FocusEvent]
-}>()
+const props = defineProps<XInputNumberProps>()
+
+defineSlots<XInputNumberSlots>()
+
+const emit = defineEmits<XInputNumberEmits>()
 
 const model = defineModel<number>()
 
 const locale = inject(X_LOCALE_CONFIG)
 const { t } = useLocale(locale)
 
-const formItemValidation = inject(X_FORM_ITEM_VALIDATION, undefined)
-if (formItemValidation?.required) {
-  const { label, validator } = formItemValidation
-  formItemValidation.validator = () => {
-    if (label && (typeof model.value === 'undefined' || model.value === null)) {
-      return t('el.validation.inputNumber', { label })
-    }
-    return validator?.()
+const formItemValidation = useFormItemValidation((label) => {
+  if (label && (typeof model.value === 'undefined' || model.value === null)) {
+    return t('el.validation.inputNumber', { label })
   }
-}
+})
 
-const focus = (e: FocusEvent) => {
-  emit('focus', e)
-}
-
-const blur = (e: FocusEvent) => {
-  emit('blur', e)
+const focus = (e: FocusEvent) => emit('focus', e)
+const blur = (e: FocusEvent) => emit('blur', e)
+const change = (cur?: number, prev?: number) => {
+  emit('change', cur, prev)
+  formItemValidation?.validate()
 }
 </script>
 
 <template>
   <ElInputNumber
     v-bind="{
-      align,
-      controls,
-      disabled,
-      inputmode,
-      max,
-      min,
+      ...props,
       placeholder: placeholder ?? t('el.inputNumber.placeholder'),
-      precision,
-      size,
-      step,
-      stepStrictly,
     }"
     v-model="model"
     @blur="blur"
     @focus="focus"
+    @change="change"
   >
     <template v-if="'prefix' in $slots" #prefix>
       <slot name="prefix" />

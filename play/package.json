@@ -1,0 +1,22 @@
+{
+  "name": "play",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitejs/plugin-vue-jsx": "catalog:",
+    "@vue/tsconfig": "^0.9.1",
+    "tailwindcss": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-checker": "^1.1.0",
+    "vue-tsc": "catalog:"
+  },
+  "dependencies": {
+    "@pungfe/element": "workspace: *",
+    "element-plus": "catalog:",
+    "vue": "catalog:"
+  }
+}

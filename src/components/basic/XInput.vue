@@ -1,79 +1,54 @@
 <script setup lang="tsx" generic="MV extends string | number">
-import type { InputProps } from 'element-plus'
-
-import { ElInput, useLocale } from 'element-plus'
+import { ElInput, type InputProps, useLocale } from 'element-plus'
 import { inject, type VNodeChild } from 'vue'
 
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
+import { useFormItemValidation } from '@/composables/useFormItemValidation'
+import { X_LOCALE_CONFIG } from '@/constants'
 
-export interface XInputProps {
-  autocomplete?: InputProps['autocomplete']
-  autosize?: InputProps['autosize']
-  clearable?: InputProps['clearable']
-  disabled?: InputProps['disabled']
-  placeholder?: InputProps['placeholder']
-  prefixIcon?: InputProps['prefixIcon']
-  showPassword?: InputProps['showPassword']
-  size?: InputProps['size']
-  suffixIcon?: InputProps['suffixIcon']
-  type?: InputProps['type']
-}
-
-const { disabled = undefined } = defineProps<XInputProps>()
-defineSlots<{
-  append: () => VNodeChild
-  prefix: () => VNodeChild
-  prepend: () => VNodeChild
-  suffix: () => VNodeChild
-}>()
-const emit = defineEmits<{
+export type XInputEmits<MV> = {
   blur: [e: FocusEvent]
   change: [e: MV]
   focus: [e: FocusEvent]
   keydown: [e: Event | KeyboardEvent]
-}>()
-const model = defineModel<MV>()
-const locale = inject(X_LOCALE_CONFIG, undefined)
-const { t } = useLocale(locale)
-const formItemValidation = inject(X_FORM_ITEM_VALIDATION, undefined)
-
-if (formItemValidation?.required) {
-  const { label, validator } = formItemValidation
-  formItemValidation.validator = () => {
-    if (label && !model.value) {
-      return t('el.validation.input', { label })
-    }
-    return validator?.()
-  }
 }
+
+export type XInputProps = InputProps & {}
+
+export type XInputSlots = {
+  append: () => VNodeChild
+  prefix: () => VNodeChild
+  prepend: () => VNodeChild
+  suffix: () => VNodeChild
+}
+
+const props = defineProps<XInputProps>()
+defineSlots<XInputSlots>()
+const emit = defineEmits<XInputEmits<MV>>()
+const model = defineModel<MV>()
+
+const locale = inject(X_LOCALE_CONFIG)
+const { t } = useLocale(locale)
+
+const formItemValidation = useFormItemValidation((label) => {
+  if (label && !model.value) {
+    return t('el.validation.input', { label })
+  }
+})
 
 const blur = (e: FocusEvent) => {
   emit('blur', e)
   formItemValidation?.validate?.()
 }
-const focus = (e: FocusEvent) => {
-  emit('focus', e)
-}
+const focus = (e: FocusEvent) => emit('focus', e)
 const change = (value: string) => {
   emit('change', value as MV)
 }
-const keydown = (e: Event | KeyboardEvent) => {
-  emit('keydown', e)
-}
+const keydown = (e: Event | KeyboardEvent) => emit('keydown', e)
 </script>
 
 <template>
   <ElInput
-    v-bind="{
-      disabled,
-      type,
-      size,
-      clearable,
-      showPassword,
-      autocomplete,
-      autosize,
-      placeholder: placeholder ?? t('el.input.placeholder'),
-    }"
+    v-bind="{ ...props, placeholder: placeholder ?? t('el.input.placeholder') }"
     v-model="model"
     @blur="blur"
     @focus="focus"
