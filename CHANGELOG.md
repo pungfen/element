@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 1.0.3
+
+### Patch Changes
+
+- a3f24e0: fix some components default props
+
 ## 1.0.2
 
 ### Patch Changes
