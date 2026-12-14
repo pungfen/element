@@ -1,6 +1,5 @@
 <script setup lang="tsx" generic="V extends string, MV extends V | V[]">
-import { type UploadHooks } from 'element-plus'
-import { ElMessage, genFileId, useLocale } from 'element-plus'
+import { ElMessage, genFileId, type UploadHooks, useLocale } from 'element-plus'
 import { computed, inject, ref, type VNodeChild } from 'vue'
 
 import { XUpload, type XUploadProps } from '@/basic'
@@ -10,11 +9,14 @@ export interface XUploadOssProps extends Omit<
   XUploadProps,
   'action' | 'beforeUpload' | 'data' | 'fileList'
 > {
-  /** oss 接收文件最大 大约为50兆, 超过50兆应采取oss ststoken 分片上传 */
   maxSize?: number
 }
 
-const { maxSize = 50 * 1024 * 1024 } = defineProps<XUploadOssProps>()
+const props = withDefaults(defineProps<XUploadOssProps>(), {
+  disabled: undefined,
+  /** oss 接收文件最大 大约为50兆, 超过50兆应采取oss ststoken 分片上传 */
+  maxSize: 50 * 1024 * 1024,
+})
 defineSlots<{
   default: () => VNodeChild
   tip: () => VNodeChild
@@ -41,10 +43,10 @@ const data = (file: { name: string }) => {
 }
 
 const beforeUpload: UploadHooks['beforeUpload'] = (rawFile) => {
-  if (rawFile.size > maxSize) {
+  if (rawFile.size > props.maxSize) {
     ElMessage.warning('文件过大,请重新选择')
   }
-  return rawFile.size < maxSize
+  return rawFile.size < props.maxSize
 }
 const remove: UploadHooks['onRemove'] = (_uploadFile, uploadFiles) =>
   (model.value = (
@@ -92,8 +94,7 @@ const { t } = useLocale(locale)
 <template>
   <XUpload
     v-bind="{
-      disabled,
-      accept,
+      ...props,
       action: oss?.host,
       data,
       fileList,
@@ -105,7 +106,7 @@ const { t } = useLocale(locale)
     show-file-list
   >
     <slot>
-      <XButton type="primary" size="small">
+      <XButton :disabled="disabled" type="primary" size="small">
         {{ t('el.uploadOss.placeholder') }}
       </XButton>
     </slot>

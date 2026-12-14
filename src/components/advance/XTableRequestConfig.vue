@@ -1,24 +1,3 @@
-<script lang="tsx">
-export const UseTableRequestQueryEventHook = defineComponent(
-  (
-    props: {
-      search?: () => Promise<unknown>
-    },
-    { slots },
-  ) => {
-    const tableRequestQueryUpdateHook = createEventHook()
-    provide(
-      X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
-      tableRequestQueryUpdateHook,
-    )
-    tableRequestQueryUpdateHook.on(() => props.search?.())
-
-    return () => slots.default?.()
-  },
-  { props: ['search'] },
-)
-</script>
-
 <script setup lang="tsx" generic="U, PT, QR, D extends DefaultRow">
 import {
   createEventHook,
@@ -40,7 +19,6 @@ import {
 } from 'element-plus'
 import {
   computed,
-  defineComponent,
   inject,
   nextTick,
   provide,
@@ -142,6 +120,10 @@ const reset = useDebounceFn(async () => {
   query.value = JSON.parse(init) as QR
   search()
 })
+
+const tableRequestQueryUpdateHook = createEventHook()
+provide(X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK, tableRequestQueryUpdateHook)
+tableRequestQueryUpdateHook.on(() => search())
 
 const { data: fieldsData, loading, update } = fields()
 const visibleColumns = useArrayFilter(fieldsData, (it) => it.visible)
@@ -283,42 +265,51 @@ const T = () => (
 
 const S = () => (
   <ElPopover
-    popper-class='shadow-xl bg-(--el-bg-color)'
+    placement='auto-start'
+    popper-class='shadow-xl bg-(--el-bg-color) p-2!'
     trigger='click'
-    width='auto'
+    width={220}
   >
     {{
       default: () => (
         <div class='flex flex-col gap-2'>
           <ElText size='large'>{t('el.common.tableConfigTitle')}</ElText>
           <ElScrollbar max-height={500}>
-            <div class='flex flex-col divide-y divide-[#f2f6fc]' ref={sortable}>
-              {() =>
-                fieldsData.value.map((it) => (
-                  <div class='flex w-50 items-center gap-2 py-2'>
-                    <XButton
-                      class='cursor-grab'
-                      disabled={false}
-                      icon={IEpRank}
-                      size='small'
-                      text
-                      type='primary'
-                    />
-                    <ElText class='flex-1 text-ellipsis'>{it.label}</ElText>
-                    <ElSwitch
-                      disabled={false}
-                      modelValue={it.visible}
-                      onUpdate:modelValue={(value) => {
-                        it.visible = value as boolean
-                        nextTick(() => {
-                          update(fieldsData.value)
-                        })
-                      }}
-                      size='small'
-                    />
-                  </div>
-                ))
-              }
+            <div
+              class='flex flex-col divide-y divide-(--el-border-color-light)'
+              ref={sortable}
+            >
+              {fieldsData.value.map((it) => (
+                <div class='flex items-center gap-2 p-2'>
+                  <XButton
+                    class='cursor-grab'
+                    disabled={false}
+                    icon={IEpRank}
+                    size='small'
+                    text
+                    type='primary'
+                  />
+                  <ElText class='flex-1 truncate'>{it.label}</ElText>
+                  <ElSwitch
+                    disabled={false}
+                    modelValue={it.visible}
+                    onUpdate:modelValue={(value) =>
+                      update(
+                        [...fieldsData.value].map((item) => {
+                          return {
+                            ...item,
+                            visible:
+                              it.code === item.code
+                                ? (value as boolean)
+                                : item.visible,
+                          }
+                        }),
+                      )
+                    }
+                    size='small'
+                  />
+                </div>
+              ))}
             </div>
           </ElScrollbar>
         </div>
@@ -371,12 +362,7 @@ defineExpose({
 </script>
 
 <template>
-  <UseTableRequestQueryEventHook :search="search">
-    <Q
-      v-if="searchShow"
-      class="rounded bg-(--el-fill-color-darker) px-2 pt-4"
-    />
-  </UseTableRequestQueryEventHook>
+  <Q v-if="searchShow" class="rounded bg-(--el-fill-color-darker) px-2 pt-4" />
 
   <H />
 
