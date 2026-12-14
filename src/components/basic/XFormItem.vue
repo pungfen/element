@@ -35,7 +35,7 @@ export interface XFormItemValidation {
   validator?: () => string | void
 }
 
-const { content, label, required, validator } = defineProps<XFormItemProps>()
+const props = withDefaults(defineProps<XFormItemProps>(), {})
 
 defineSlots<{ default: () => VNodeChild; label: () => VNodeChild }>()
 
@@ -49,20 +49,16 @@ const error = ref<string | undefined>()
 
 const id = useId()
 const validation: XFormItemValidation = {
+  ...props,
   clearValidate: () => (error.value = undefined),
   id,
-  label,
-  required,
   validate: () => {
     error.value = validation.validator?.() ?? undefined
-
     if (error.value && inTabs && inTabPane && tabPaneName) {
       tabsUpdateModelHook?.trigger(tabPaneName)
     }
-
     return !error.value
   },
-  validator,
 }
 provide(X_FORM_ITEM_VALIDATION, validation)
 
@@ -80,7 +76,7 @@ onUnmounted(() => {
   }
 })
 
-const Content = () => content?.()
+const Content = () => props.content?.()
 </script>
 
 <template>

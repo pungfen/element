@@ -1,4 +1,4 @@
-<script setup lang="tsx">
+<script setup lang="tsx" generic="T extends CheckboxValueType">
 import {
   type CheckboxProps,
   type CheckboxValueType,
@@ -9,22 +9,18 @@ import { inject } from 'vue'
 
 import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
-export interface XCheckboxProps {
-  disabled?: boolean
-  falseValue?: CheckboxProps['falseValue']
-  label?: CheckboxProps['label']
-  size?: CheckboxProps['size']
-  trueValue?: CheckboxProps['trueValue']
-}
+export type XCheckboxProps = CheckboxProps
 
-const { disabled = undefined } = defineProps<XCheckboxProps>()
+const props = withDefaults(defineProps<XCheckboxProps>(), {
+  disabled: undefined,
+})
 
 defineEmits<{
   blur: [e: FocusEvent]
   focus: [e: FocusEvent]
 }>()
 
-const model = defineModel<CheckboxValueType>()
+const model = defineModel<T>()
 
 const locale = inject(X_LOCALE_CONFIG)
 const { t } = useLocale(locale)
@@ -42,5 +38,5 @@ if (formItemValidation?.required) {
 </script>
 
 <template>
-  <ElCheckbox v-bind="{ disabled }" v-model="model" />
+  <ElCheckbox v-bind="{ ...props }" v-model="model" />
 </template>

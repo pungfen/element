@@ -45,3 +45,6 @@ export const X_TABS_MODEL_UPDATE_HOOK: InjectionKey<EventHook> = Symbol(
 )
 
 export const X_COLLAPSE_ITEM_UPDATE_HOOK = Symbol('X_COLLAPSE_ITEM_UPDATE_HOOK')
+
+export const X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK: InjectionKey<EventHook> =
+  Symbol('X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK')

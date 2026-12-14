@@ -1,32 +1,30 @@
 <script setup lang="tsx" generic="V extends string">
-import { type DatePickerProps, useLocale } from 'element-plus'
+import { type DatePickerProps, ElDatePicker, useLocale } from 'element-plus'
 import { computed, inject } from 'vue'
 
 import { useXConfig } from '@/composables/useXConfig'
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
+import {
+  X_FORM_ITEM_VALIDATION,
+  X_LOCALE_CONFIG,
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+} from '@/constants'
 
 export interface XDateConfig {
   teleported?: boolean
   valueFormat?: DatePickerProps['valueFormat']
 }
 
-export interface XDatePickerProps extends XDateConfig {
-  disabled?: boolean
-  disabledDate?: DatePickerProps['disabledDate']
-  endPlaceholder?: DatePickerProps['endPlaceholder']
-  placeholder?: DatePickerProps['placeholder']
-  shortcuts?: DatePickerProps['shortcuts']
-  size?: DatePickerProps['size']
-  startPlaceholder?: DatePickerProps['startPlaceholder']
-  type?: DatePickerProps['type']
-}
+export interface XDatePickerProps
+  extends
+    Omit<DatePickerProps, 'modelValue' | 'teleported' | 'valueFormat'>,
+    XDateConfig {}
 
-const {
-  disabled = undefined,
-  teleported = true,
-  type = 'date',
-  valueFormat,
-} = defineProps<XDatePickerProps>()
+const props = withDefaults(defineProps<XDatePickerProps>(), {
+  disabled: undefined,
+  showFooter: true,
+  teleported: true,
+  type: 'date',
+})
 
 defineEmits<{ blur: [e: FocusEvent]; clear: []; focus: [e: FocusEvent] }>()
 
@@ -39,20 +37,21 @@ const { t } = useLocale(locale)
 
 const modelValue = computed({
   get() {
-    if (type.includes('range') && start.value && end.value) {
+    if (props.type.includes('range') && start.value && end.value) {
       return [start.value, end.value]
-    } else if (!type.includes('range')) {
+    } else if (!props.type.includes('range')) {
       return model.value
     }
     return null
   },
   set(value) {
-    if (type.includes('range')) {
+    if (props.type.includes('range')) {
       start.value = ((value ?? []) as V[])[0]
       end.value = ((value ?? []) as V[])[1]
     } else {
       model.value = value as V
     }
+    tableRequestQueryUpdateHook?.trigger()
   },
 })
 
@@ -60,35 +59,34 @@ const formItemValidation = inject(X_FORM_ITEM_VALIDATION, undefined)
 if (formItemValidation?.required) {
   const { label, validator } = formItemValidation
   formItemValidation.validator = () => {
-    if (label && type.includes('range') && (!start.value || !end.value)) {
+    if (label && props.type.includes('range') && (!start.value || !end.value)) {
       return t('el.validation.datepicker', { label })
-    } else if (label && !type.includes('range') && !model.value) {
+    } else if (label && !props.type.includes('range') && !model.value) {
       return t('el.validation.datepicker', { label })
     }
     return validator?.()
   }
 }
 
+const tableRequestQueryUpdateHook = inject(
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+)
+
 const config = useXConfig('datePicker')
-const _valueFormat = computed(() => valueFormat ?? config.value?.valueFormat)
+const _props = computed(() => {
+  return {
+    ...props,
+    endPlaceholder: props.valueFormat ?? config.value?.valueFormat,
+    placeholder: props.valueFormat ?? t('el.datepicker.placeholder'),
+    startPlaceholder: props.valueFormat ?? t('el.datepicker.startPlaceholder'),
+    valueFormat: props.valueFormat ?? t('el.datepicker.endPlaceholder'),
+  }
+})
 </script>
 
 <template>
   <ElDatePicker
-    v-bind="{
-      disabled,
-      disabledDate,
-      type,
-      valueFormat: _valueFormat,
-      placeholder: placeholder ?? t('el.datepicker.placeholder'),
-      startPlaceholder:
-        startPlaceholder ?? placeholder ?? t('el.datepicker.startPlaceholder'),
-      endPlaceholder:
-        endPlaceholder ?? placeholder ?? t('el.datepicker.endPlaceholder'),
-      shortcuts,
-      size,
-      teleported,
-    }"
+    v-bind="_props"
     v-model="modelValue"
     @blur="$emit('blur', $event)"
     @focus="$emit('focus', $event)"

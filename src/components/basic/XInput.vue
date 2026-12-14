@@ -3,7 +3,10 @@ import { ElInput, type InputProps, useLocale } from 'element-plus'
 import { inject, type VNodeChild } from 'vue'
 
 import { useFormItemValidation } from '@/composables/useFormItemValidation'
-import { X_LOCALE_CONFIG } from '@/constants'
+import {
+  X_LOCALE_CONFIG,
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+} from '@/constants'
 
 export type XInputEmits<MV> = {
   blur: [e: FocusEvent]
@@ -35,12 +38,17 @@ const formItemValidation = useFormItemValidation((label) => {
   }
 })
 
+const tableRequestQueryUpdateHook = inject(
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+)
+
 const blur = (e: FocusEvent) => {
   emit('blur', e)
   formItemValidation?.validate?.()
 }
 const focus = (e: FocusEvent) => emit('focus', e)
 const change = (value: string) => {
+  tableRequestQueryUpdateHook?.trigger()
   emit('change', value as MV)
 }
 const keydown = (e: Event | KeyboardEvent) => emit('keydown', e)

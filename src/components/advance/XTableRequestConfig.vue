@@ -1,5 +1,6 @@
 <script setup lang="tsx" generic="U, PT, QR, D extends DefaultRow">
 import {
+  createEventHook,
   useArrayFilter,
   useArrayMap,
   useArrayReduce,
@@ -16,7 +17,15 @@ import {
   ElText,
   useLocale,
 } from 'element-plus'
-import { computed, inject, nextTick, type Ref, ref, type VNodeChild } from 'vue'
+import {
+  computed,
+  inject,
+  nextTick,
+  provide,
+  type Ref,
+  ref,
+  type VNodeChild,
+} from 'vue'
 import { type ComponentExposed } from 'vue-component-type-helpers'
 import IEpRank from '~icons/ep/rank'
 import IEpSetting from '~icons/ep/setting'
@@ -36,7 +45,10 @@ import {
   type XTableEvents,
   type XTableProps,
 } from '@/basic'
-import { X_LOCALE_CONFIG } from '@/constants'
+import {
+  X_LOCALE_CONFIG,
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+} from '@/constants'
 
 export interface XTableRequestConfigColumnsProps<QR, D> extends Omit<
   XTableRequestColumnsProps<D>,
@@ -108,6 +120,10 @@ const reset = useDebounceFn(async () => {
   query.value = JSON.parse(init) as QR
   search()
 })
+
+const tableRequestQueryUpdateHook = createEventHook()
+provide(X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK, tableRequestQueryUpdateHook)
+tableRequestQueryUpdateHook.on(() => search())
 
 const { data: fieldsData, loading, update } = fields()
 const visibleColumns = useArrayFilter(fieldsData, (it) => it.visible)

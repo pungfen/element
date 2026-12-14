@@ -12,7 +12,11 @@ import {
   watch,
 } from 'vue'
 
-import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
+import {
+  X_FORM_ITEM_VALIDATION,
+  X_LOCALE_CONFIG,
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+} from '@/constants'
 
 export interface XSelectEvents<V> {
   blur: [e: FocusEvent]
@@ -159,6 +163,10 @@ if (formItemValidation?.required) {
   }
 }
 
+const tableRequestQueryUpdateHook = inject(
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+)
+
 const blur = (e: FocusEvent) => {
   emit('blur', e)
   formItemValidation?.validate?.()
@@ -167,6 +175,7 @@ const focus = (e: FocusEvent) => {
   emit('focus', e)
 }
 const change = (value: V) => {
+  tableRequestQueryUpdateHook?.trigger()
   emit('change', value)
 }
 
