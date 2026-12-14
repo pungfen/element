@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 1.0.1
+
+### Patch Changes
+
+- 4999d7b: add `TableRequestConfig` query update Hook.
+
 ## 1.0.0
 
 ### Major Changes
