@@ -1,7 +1,6 @@
 <script setup lang="tsx" generic="D, V, MV extends V | V[]">
 import { useArrayMap } from '@vueuse/core'
-import { type SelectProps } from 'element-plus'
-import { ElOption, ElSelect, useLocale } from 'element-plus'
+import { ElOption, ElSelect, type SelectProps, useLocale } from 'element-plus'
 import {
   computed,
   type FunctionalComponent,
@@ -31,37 +30,19 @@ export interface XSelectOptionProps<V> {
   value: V
 }
 
-export interface XSelectProps<D, V> {
-  allowCreate?: SelectProps['allowCreate']
-  clearable?: SelectProps['clearable']
-  collapseTags?: SelectProps['collapseTags']
-  collapseTagsTooltip?: SelectProps['collapseTagsTooltip']
+export interface XSelectProps<D, V> extends Omit<
+  SelectProps,
+  'modelValue' | 'options'
+> {
   data?: D[]
-  defaultFirstOption?: SelectProps['defaultFirstOption']
-  disabled?: SelectProps['disabled']
   factory: (option: D) => XSelectOptionProps<V>
-
-  filterable?: SelectProps['filterable']
   identify?: (value: V) => number | string
-  loading?: SelectProps['loading']
-  multiple?: SelectProps['multiple']
-  placeholder?: SelectProps['placeholder']
-
-  remote?: SelectProps['remote']
-  remoteMethod?: (query: string) => void
-
-  size?: SelectProps['size']
-  supplement?: (lacks: V[]) => D[] | PromiseLike<D[]>
+  supplement?: (lacks: V[]) => D[] | PromiseLike<D[]> | undefined
 }
 
-const {
-  allowCreate,
-  data,
-  disabled = undefined,
-  factory,
-  identify,
-  supplement,
-} = defineProps<XSelectProps<D, V>>()
+const props = withDefaults(defineProps<XSelectProps<D, V>>(), {
+  disabled: undefined,
+})
 
 const emit = defineEmits<XSelectEvents<V>>()
 
@@ -71,16 +52,16 @@ const locale = inject(X_LOCALE_CONFIG)
 const { t } = useLocale(locale)
 
 const supplements = ref([]) as Ref<D[]>
-const init = useArrayMap(() => data ?? [], factory)
+const init = useArrayMap(() => props.data ?? [], props.factory)
 const options = computed(() => [
-  ...useArrayMap(supplements, factory).value,
+  ...useArrayMap(supplements, props.factory).value,
   ...init.value,
 ])
 
 const forward = (value: V) => {
   if (typeof value === 'object') {
-    if (identify) {
-      return identify(value)
+    if (props.identify) {
+      return props.identify(value)
     } else {
       throw new Error(
         "`identify` is required when value's type extends `object` or `object[]`",
@@ -107,7 +88,7 @@ watch(
           !init.value.map((it) => forward(it.value)).includes(forward(item)),
       )
       const _no = no
-      const _data = await supplement?.(lacks)
+      const _data = await props.supplement?.(lacks)
       if (_no === no && _data) {
         supplements.value = _data
       }
@@ -144,7 +125,7 @@ const localModel = computed({
       model.value =
         value === undefined
           ? undefined
-          : ((backward(value) ?? (allowCreate ? value : undefined)) as MV)
+          : ((backward(value) ?? (props.allowCreate ? value : undefined)) as MV)
     }
   },
 })
@@ -185,30 +166,23 @@ const XOption: FunctionalComponent<XSelectOptionProps<V>> = (props) => (
     label={props.label}
     value={props.value as boolean | object | string}
   >
-    {{
-      default: () => props.render?.() ?? props.label,
-    }}
+    {{ default: () => props.render?.() ?? props.label }}
   </ElOption>
 )
+
+const _props = computed(() => {
+  return {
+    ...props,
+    defaultFirstOption: props.defaultFirstOption || props.allowCreate,
+    filterable: props.filterable || props.remote,
+    placeholder: props.placeholder ?? t('el.select.placeholder'),
+  }
+})
 </script>
 
 <template>
   <ElSelect
-    v-bind="{
-      placeholder: placeholder ?? t('el.select.placeholder'),
-      disabled,
-      allowCreate,
-      remote,
-      filterable: filterable || remote,
-      clearable,
-      remoteMethod,
-      multiple,
-      loading,
-      size,
-      collapseTags,
-      collapseTagsTooltip,
-      defaultFirstOption: defaultFirstOption || allowCreate,
-    }"
+    v-bind="{ ..._props }"
     v-model="localModel"
     @blur="blur"
     @focus="focus"

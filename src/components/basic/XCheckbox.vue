@@ -9,7 +9,7 @@ import { inject } from 'vue'
 
 import { X_FORM_ITEM_VALIDATION, X_LOCALE_CONFIG } from '@/constants'
 
-export type XCheckboxProps = CheckboxProps
+export type XCheckboxProps = Omit<CheckboxProps, 'modelValue'>
 
 const props = withDefaults(defineProps<XCheckboxProps>(), {
   disabled: undefined,
