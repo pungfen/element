@@ -25,9 +25,7 @@ export interface XSelectRequestProps<U, PT, QR, D, V> extends Omit<
 
 const props = withDefaults(
   defineProps<XSelectRequestProps<U, PT, QR, D, V>>(),
-  {
-    disabled: undefined,
-  },
+  { disabled: undefined },
 )
 
 const emit = defineEmits<XSelectRequestEvents<PT, QR, V>>()
@@ -37,17 +35,15 @@ const model = defineModel<MV>()
 const { data, execute, isFetching, path, query, url } = props.request()
 
 let executeCounter = 0
-let lastInput = ''
 const search = useDebounceFn(async (input?: string) => {
-  if (!executeCounter || input !== lastInput) {
+  if (executeCounter) {
     emit('prepare', { path: path.value, query: query.value }, input)
-    lastInput = input ?? ''
-    executeCounter += 1
     execute()
   }
+  executeCounter += 1
 })
 const supplement =
-  props.supplement && ((lacks: V[]) => props.supplement?.(lacks, url))
+  props.supplement && ((lacks: V[]) => props.supplement!(lacks, url))
 
 defineExpose({ data, execute, path, query, search, url })
 </script>
@@ -57,9 +53,10 @@ defineExpose({ data, execute, path, query, search, url })
     v-bind="{
       ...props,
       loading: isFetching,
-      remote: true,
       supplement,
+      filterable: remote,
       remoteMethod: search,
+      data,
     }"
     v-model="model"
     @blur="$emit('blur', $event)"

@@ -1,5 +1,5 @@
 <script setup lang="tsx" generic="MV extends string | number">
-import { ElInput, type InputProps, useLocale } from 'element-plus'
+import { ElInput, useLocale } from 'element-plus'
 import { inject, type VNodeChild } from 'vue'
 
 import { useFormItemValidation } from '@/composables/useFormItemValidation'
@@ -15,7 +15,12 @@ export type XInputEmits<MV> = {
   keydown: [e: Event | KeyboardEvent]
 }
 
-export type XInputProps = InputProps & {}
+export interface XInputProps {
+  clearable?: boolean
+  disabled?: boolean
+  placeholder?: string
+  rows?: number
+}
 
 export type XInputSlots = {
   append: () => VNodeChild
@@ -24,7 +29,10 @@ export type XInputSlots = {
   suffix: () => VNodeChild
 }
 
-const props = defineProps<XInputProps>()
+const props = withDefaults(defineProps<XInputProps>(), {
+  clearable: undefined,
+  disabled: undefined,
+})
 defineSlots<XInputSlots>()
 const emit = defineEmits<XInputEmits<MV>>()
 const model = defineModel<MV>()
@@ -40,6 +48,7 @@ const formItemValidation = useFormItemValidation((label) => {
 
 const tableRequestQueryUpdateHook = inject(
   X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+  undefined,
 )
 
 const blur = (e: FocusEvent) => {

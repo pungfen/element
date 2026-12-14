@@ -14,18 +14,19 @@ export interface XDateConfig {
   valueFormat?: DatePickerProps['valueFormat']
 }
 
-export interface XDatePickerProps
-  extends
-    Omit<
-      DatePickerProps,
-      'modelValue' | 'modelValue' | 'teleported' | 'valueFormat'
-    >,
-    XDateConfig {}
+export interface XDatePickerProps extends XDateConfig {
+  clearable?: boolean
+  disabled?: boolean
+  endPlaceholder?: string
+  placeholder?: string
+  startPlaceholder?: string
+  type?: DatePickerProps['type']
+  valueFormat?: string
+}
 
 const props = withDefaults(defineProps<XDatePickerProps>(), {
+  clearable: undefined,
   disabled: undefined,
-  showFooter: true,
-  teleported: true,
   type: 'date',
 })
 
@@ -73,23 +74,22 @@ if (formItemValidation?.required) {
 
 const tableRequestQueryUpdateHook = inject(
   X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+  undefined,
 )
 
 const config = useXConfig('datePicker')
-const _props = computed(() => {
-  return {
-    ...props,
-    endPlaceholder: props.valueFormat ?? config.value?.valueFormat,
-    placeholder: props.valueFormat ?? t('el.datepicker.placeholder'),
-    startPlaceholder: props.valueFormat ?? t('el.datepicker.startPlaceholder'),
-    valueFormat: props.valueFormat ?? t('el.datepicker.endPlaceholder'),
-  }
-})
 </script>
 
 <template>
   <ElDatePicker
-    v-bind="_props"
+    v-bind="{
+      ...props,
+      endPlaceholder: props.valueFormat ?? t('el.datepicker.endPlaceholder'),
+      placeholder: props.valueFormat ?? t('el.datepicker.placeholder'),
+      startPlaceholder:
+        props.valueFormat ?? t('el.datepicker.startPlaceholder'),
+      valueFormat: props.valueFormat ?? config?.valueFormat,
+    }"
     v-model="modelValue"
     @blur="$emit('blur', $event)"
     @focus="$emit('focus', $event)"

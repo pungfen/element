@@ -1,13 +1,13 @@
 <script setup lang="tsx" generic="D, V, MV extends V | V[]">
 import { useArrayMap } from '@vueuse/core'
-import { ElOption, ElSelect, type SelectProps, useLocale } from 'element-plus'
+import { ElOption, ElSelect, useLocale } from 'element-plus'
 import {
   computed,
   type FunctionalComponent,
   inject,
   ref,
   type Ref,
-  type VNode,
+  type VNodeChild,
   watch,
 } from 'vue'
 
@@ -26,21 +26,31 @@ export interface XSelectEvents<V> {
 export interface XSelectOptionProps<V> {
   disabled?: boolean
   label?: number | string
-  render?: () => VNode
+  render?(): VNodeChild
   value: V
 }
 
-export interface XSelectProps<D, V> extends Omit<
-  SelectProps,
-  'modelValue' | 'options'
-> {
+export interface XSelectProps<D, V> {
+  allowCreate?: boolean
+  clearable?: boolean
+  collapseTags?: boolean
+  collapseTagsTooltip?: boolean
   data?: D[]
+  disabled?: boolean
   factory: (option: D) => XSelectOptionProps<V>
+  filterable?: boolean
   identify?: (value: V) => number | string
+  loading?: boolean
+  multiple?: boolean
+
+  placeholder?: string
+  remote?: boolean
+  remoteMethod?(): unknown
   supplement?: (lacks: V[]) => D[] | PromiseLike<D[]> | undefined
 }
 
 const props = withDefaults(defineProps<XSelectProps<D, V>>(), {
+  clearable: undefined,
   disabled: undefined,
 })
 
@@ -146,6 +156,7 @@ if (formItemValidation?.required) {
 
 const tableRequestQueryUpdateHook = inject(
   X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+  undefined,
 )
 
 const blur = (e: FocusEvent) => {
@@ -169,20 +180,15 @@ const XOption: FunctionalComponent<XSelectOptionProps<V>> = (props) => (
     {{ default: () => props.render?.() ?? props.label }}
   </ElOption>
 )
-
-const _props = computed(() => {
-  return {
-    ...props,
-    defaultFirstOption: props.defaultFirstOption || props.allowCreate,
-    filterable: props.filterable || props.remote,
-    placeholder: props.placeholder ?? t('el.select.placeholder'),
-  }
-})
 </script>
 
 <template>
   <ElSelect
-    v-bind="{ ..._props }"
+    v-bind="{
+      ...props,
+      defaultFirstOption: allowCreate,
+      placeholder: placeholder ?? t('el.select.placeholder'),
+    }"
     v-model="localModel"
     @blur="blur"
     @focus="focus"

@@ -1,20 +1,24 @@
 <script setup lang="tsx" generic="D extends object">
-import { ElForm, type FormInstance, type FormProps } from 'element-plus'
+import { ElForm, type FormInstance } from 'element-plus'
 import { computed, provide, ref, type VNodeChild } from 'vue'
 
 import { X_ELEMENT_IN_FORM, X_FORM_VALIDATIONS } from '@/constants'
 
 import type { XFormItemValidation } from './XFormItem.vue'
 
-export interface XFormProps<D> extends FormProps {
+export interface XFormProps<D> {
   content?: (scope: { data: D }) => VNodeChild
   data?: D
+  disabled?: boolean
+
+  inline?: boolean
+  labelPosition?: string
+  labelSuffix?: string
+  labelWidth?: number | string
 }
 
 const props = withDefaults(defineProps<XFormProps<D>>(), {
-  scrollIntoViewOptions: true,
-  showMessage: true,
-  validateOnRuleChange: true,
+  disabled: undefined,
 })
 
 const formProps = computed(() =>

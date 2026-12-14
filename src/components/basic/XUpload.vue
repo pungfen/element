@@ -1,40 +1,37 @@
 <script setup lang="tsx">
-import type { UploadFile, UploadProps } from 'element-plus'
-
-import { ElUpload } from 'element-plus'
+import { ElUpload, type UploadFile, type UploadProps } from 'element-plus'
 import { inject, type VNodeChild } from 'vue'
 
 import { X_FORM_ITEM_VALIDATION } from '@/constants'
 
 export interface XUploadProps {
-  accept?: UploadProps['accept']
-  action?: UploadProps['action']
+  accept?: string
+  action?: string
   beforeUpload?: UploadProps['beforeUpload']
   data?: UploadProps['data']
-  disabled?: UploadProps['disabled']
+  disabled?: boolean
   fileList?: UploadProps['fileList']
-  limit?: UploadProps['limit']
-  multiple?: UploadProps['multiple']
+  limit?: number
+  multiple?: boolean
   onPreview?: UploadProps['onPreview']
   onRemove?: UploadProps['onRemove']
   onSuccess?: UploadProps['onSuccess']
-  showFileList?: UploadProps['showFileList']
+  showFileList?: boolean
 }
 
-const {
-  multiple,
-  onPreview,
-  onRemove,
-  onSuccess,
-  showFileList = undefined,
-} = defineProps<XUploadProps>()
-
-defineSlots<{
+export interface XUploadSlots {
   default: () => VNodeChild
   file: (scope: { file: UploadFile; index: number }) => VNodeChild
   tip: () => VNodeChild
   trigger: () => VNodeChild
-}>()
+}
+
+const props = withDefaults(defineProps<XUploadProps>(), {
+  disabled: undefined,
+  showFileList: undefined,
+})
+
+const slots = defineSlots<XUploadSlots>()
 
 const formItemValidation = inject(X_FORM_ITEM_VALIDATION, undefined)
 if (formItemValidation?.required) {
@@ -44,31 +41,20 @@ if (formItemValidation?.required) {
   }
 }
 
-const success: UploadProps['onSuccess'] = (_, uploadFile, uploadFiles) => {
-  onSuccess?.(_, uploadFile, uploadFiles)
-}
+const success: UploadProps['onSuccess'] = (_, uploadFile, uploadFiles) =>
+  props.onSuccess?.(_, uploadFile, uploadFiles)
 
-const remove: UploadProps['onRemove'] = (uploadFile, uploadFiles) => {
-  onRemove?.(uploadFile, uploadFiles)
-}
+const remove: UploadProps['onRemove'] = (uploadFile, uploadFiles) =>
+  props.onRemove?.(uploadFile, uploadFiles)
 
-const preview: UploadProps['onPreview'] = (uploadFile) => {
-  onPreview?.(uploadFile)
-}
+const preview: UploadProps['onPreview'] = (uploadFile) =>
+  props.onPreview?.(uploadFile)
 </script>
 
 <template>
   <ElUpload
     v-bind="{
-      action,
-      disabled,
-      accept,
-      data,
-      limit,
-      fileList,
-      showFileList,
-      multiple,
-      beforeUpload,
+      ...props,
       onPreview: preview,
       onSuccess: success,
       onRemove: remove,
@@ -76,15 +62,15 @@ const preview: UploadProps['onPreview'] = (uploadFile) => {
   >
     <slot />
 
-    <template v-if="'file' in $slots" #file="{ file, index }">
+    <template v-if="'file' in slots" #file="{ file, index }">
       <slot name="file" :file="file" :index="index" />
     </template>
 
-    <template v-if="'tip' in $slots" #tip>
+    <template v-if="'tip' in slots" #tip>
       <slot name="tip" />
     </template>
 
-    <template v-if="'trigger' in $slots" #trigger>
+    <template v-if="'trigger' in slots" #trigger>
       <slot name="trigger" />
     </template>
   </ElUpload>

@@ -49,6 +49,7 @@ const XAdvanceResolve: Record<string, string[]> = {
   XTableFlex: [...XBasicResolve.XTable],
   XTableRequest: [...XBasicResolve.XTable, ...XBasicResolve.XPagination],
   XTableRequestConfig: [
+    'element-plus/es/components/switch/style/css',
     ...XBasicResolve.XTable,
     ...XBasicResolve.XPagination,
     ...XBasicResolve.XForm,
