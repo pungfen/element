@@ -16,7 +16,10 @@ export interface XDateConfig {
 
 export interface XDatePickerProps
   extends
-    Omit<DatePickerProps, 'modelValue' | 'teleported' | 'valueFormat'>,
+    Omit<
+      DatePickerProps,
+      'modelValue' | 'modelValue' | 'teleported' | 'valueFormat'
+    >,
     XDateConfig {}
 
 const props = withDefaults(defineProps<XDatePickerProps>(), {

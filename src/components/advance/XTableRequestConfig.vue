@@ -1,3 +1,24 @@
+<script lang="tsx">
+export const UseTableRequestQueryEventHook = defineComponent(
+  (
+    props: {
+      search?: () => Promise<unknown>
+    },
+    { slots },
+  ) => {
+    const tableRequestQueryUpdateHook = createEventHook()
+    provide(
+      X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+      tableRequestQueryUpdateHook,
+    )
+    tableRequestQueryUpdateHook.on(() => props.search?.())
+
+    return () => slots.default?.()
+  },
+  { props: ['search'] },
+)
+</script>
+
 <script setup lang="tsx" generic="U, PT, QR, D extends DefaultRow">
 import {
   createEventHook,
@@ -19,6 +40,7 @@ import {
 } from 'element-plus'
 import {
   computed,
+  defineComponent,
   inject,
   nextTick,
   provide,
@@ -120,10 +142,6 @@ const reset = useDebounceFn(async () => {
   query.value = JSON.parse(init) as QR
   search()
 })
-
-const tableRequestQueryUpdateHook = createEventHook()
-provide(X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK, tableRequestQueryUpdateHook)
-tableRequestQueryUpdateHook.on(() => search())
 
 const { data: fieldsData, loading, update } = fields()
 const visibleColumns = useArrayFilter(fieldsData, (it) => it.visible)
@@ -353,7 +371,12 @@ defineExpose({
 </script>
 
 <template>
-  <Q v-if="searchShow" class="rounded bg-(--el-fill-color-darker) px-2 pt-4" />
+  <UseTableRequestQueryEventHook :search="search">
+    <Q
+      v-if="searchShow"
+      class="rounded bg-(--el-fill-color-darker) px-2 pt-4"
+    />
+  </UseTableRequestQueryEventHook>
 
   <H />
 

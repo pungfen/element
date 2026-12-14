@@ -10,7 +10,7 @@ export interface XSelectRequestEvents<PT, QR, V> extends XSelectEvents<V> {
 
 export interface XSelectRequestProps<U, PT, QR, D, V> extends Omit<
   XSelectProps<D, V>,
-  'supplement'
+  'data' | 'supplement'
 > {
   request: () => {
     data: Ref<D[]>
@@ -23,18 +23,18 @@ export interface XSelectRequestProps<U, PT, QR, D, V> extends Omit<
   supplement?: (lacks: V[], url: U) => D[] | PromiseLike<D[]>
 }
 
-const {
-  disabled = undefined,
-  multiple = undefined,
-  request,
-  supplement,
-} = defineProps<XSelectRequestProps<U, PT, QR, D, V>>()
+const props = withDefaults(
+  defineProps<XSelectRequestProps<U, PT, QR, D, V>>(),
+  {
+    disabled: undefined,
+  },
+)
 
 const emit = defineEmits<XSelectRequestEvents<PT, QR, V>>()
 
 const model = defineModel<MV>()
 
-const { data, execute, isFetching, path, query, url } = request()
+const { data, execute, isFetching, path, query, url } = props.request()
 
 let executeCounter = 0
 let lastInput = ''
@@ -46,7 +46,8 @@ const search = useDebounceFn(async (input?: string) => {
     execute()
   }
 })
-const _supplement = supplement && ((lacks: V[]) => supplement(lacks, url))
+const supplement =
+  props.supplement && ((lacks: V[]) => props.supplement?.(lacks, url))
 
 defineExpose({ data, execute, path, query, search, url })
 </script>
@@ -54,20 +55,11 @@ defineExpose({ data, execute, path, query, search, url })
 <template>
   <XSelect
     v-bind="{
-      data,
-      supplement: _supplement,
+      ...props,
+      loading: isFetching,
+      remote: true,
+      supplement,
       remoteMethod: search,
-      factory,
-      allowCreate,
-      clearable,
-      collapseTags,
-      identify,
-      remote,
-      filterable: remote || filterable,
-      disabled: disabled,
-      loading: isFetching || loading,
-      multiple,
-      size,
     }"
     v-model="model"
     @blur="$emit('blur', $event)"
