@@ -1,6 +1,6 @@
 <script setup lang="tsx" generic="U, PT, QR, D, V, MV extends V | V[]">
-import type { CascaderComponentProps } from 'element-plus'
-
+import { useDebounceFn } from '@vueuse/core'
+import { type CascaderComponentProps } from 'element-plus'
 import { type Ref } from 'vue'
 
 import { XCascader, type XCascaderProps } from '@/basic'

@@ -1,9 +1,9 @@
-import type { EventHook } from '@vueuse/core'
-import type { Language } from 'element-plus/es/locale'
-import type { InjectionKey, Ref } from 'vue'
+import { type EventHook } from '@vueuse/core'
+import { type Language } from 'element-plus/es/locale'
+import { type InjectionKey, type Ref } from 'vue'
 
-import type { XFormItemValidation } from '@/components/basic/XFormItem.vue'
-import type { ElementConfig } from '@/types'
+import { type XFormItemValidation } from '@/components/basic/XFormItem.vue'
+import { type ElementConfig } from '@/types'
 
 export const X_LOCALE_CONFIG: InjectionKey<Ref<Language>> =
   Symbol('X_LOCALE_CONFIG')
@@ -45,3 +45,6 @@ export const X_TABS_MODEL_UPDATE_HOOK: InjectionKey<EventHook> = Symbol(
 )
 
 export const X_COLLAPSE_ITEM_UPDATE_HOOK = Symbol('X_COLLAPSE_ITEM_UPDATE_HOOK')
+
+export const X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK: InjectionKey<EventHook> =
+  Symbol('X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK')

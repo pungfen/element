@@ -1,6 +1,8 @@
 <script setup lang="tsx" generic="D extends DefaultRow">
-import type { ScrollbarInstance, TableColumnCtx } from 'element-plus'
-import type { CSSProperties } from 'vue'
+import { useElementSize } from '@vueuse/core'
+import { type ScrollbarInstance, type TableColumnCtx } from 'element-plus'
+import { computed, type CSSProperties, ref } from 'vue'
+import { type ComponentExposed } from 'vue-component-type-helpers'
 
 import {
   type DefaultRow,
@@ -40,10 +42,10 @@ const props = withDefaults(defineProps<XTableFlexProps<D>>(), {
 })
 defineEmits<XTableFlexEvents<D>>()
 
-const container = useTemplateRef('container')
+const container = ref<HTMLDivElement | null>()
 const size = useElementSize(container)
 
-const table = useTemplateRef('table')
+const table = ref<ComponentExposed<typeof XTable> | null>()
 
 defineExpose({
   clearSelection: () => table.value?.clearSelection(),

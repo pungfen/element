@@ -1,5 +1,7 @@
 <script setup lang="tsx" generic="U, PT, QR, D extends object">
-import type { Ref, VNodeChild } from 'vue'
+import { useDebounceFn } from '@vueuse/core'
+import { type FormInstance } from 'element-plus'
+import { computed, type Ref, ref, type VNodeChild } from 'vue'
 
 import { XForm, type XFormProps } from '@/basic'
 
@@ -42,7 +44,7 @@ const _disabled = computed(
       : disabled),
 )
 
-const form = useTemplateRef('form')
+const form = ref<FormInstance | null>()
 
 const reset = () => (data.value = JSON.parse(_init) as D)
 

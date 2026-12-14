@@ -1,4 +1,5 @@
 <script setup lang="tsx" generic="U, PT, QR, D, V, MV extends V | V[]">
+import { useDebounceFn } from '@vueuse/core'
 import { type Ref } from 'vue'
 
 import { XSelect, type XSelectEvents, type XSelectProps } from '@/basic'

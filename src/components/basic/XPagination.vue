@@ -1,7 +1,9 @@
 <script setup lang="tsx">
-import type { PaginationProps } from 'element-plus'
+import { ElPagination, type PaginationProps, useLocale } from 'element-plus'
+import { computed, inject } from 'vue'
 
-import { ElPagination, useLocale } from 'element-plus'
+import { useXConfig } from '@/composables/useXConfig'
+import { X_LOCALE_CONFIG } from '@/constants'
 
 export interface XPaginationConfig {
   defaultPageSize?: PaginationProps['defaultPageSize']

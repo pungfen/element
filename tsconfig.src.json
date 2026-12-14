@@ -1,11 +1,5 @@
 {
-  "include": [
-    "package.json",
-    "auto-imports.d.ts",
-    "components.d.ts",
-    "src/**/*",
-    "src/**/*.vue"
-  ],
+  "include": ["package.json", "src/**/*", "src/**/*.vue"],
 
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/src.tsbuildinfo",

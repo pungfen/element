@@ -1,8 +1,9 @@
 <script setup lang="tsx" generic="V extends string | number">
-import type { TabsProps } from 'element-plus'
+import { createEventHook } from '@vueuse/core'
+import { ElTabs, type TabsProps } from 'element-plus'
+import { provide, type VNodeChild } from 'vue'
 
-import { ElTabs } from 'element-plus'
-import { type VNodeChild } from 'vue'
+import { X_ELEMENT_IN_TABS, X_TABS_MODEL_UPDATE_HOOK } from '@/constants'
 
 export interface XTabsEvents<V> {
   change: [name: V]

@@ -4,9 +4,12 @@ export const X_COLLAPSE_ITEMS: InjectionKey<XCollapseItemContext[]> =
 </script>
 
 <script setup lang="tsx" generic="T extends string | number | symbol">
-import { type InjectionKey, type VNodeChild } from 'vue'
+import { createEventHook } from '@vueuse/core'
+import { type InjectionKey, provide, reactive, type VNodeChild } from 'vue'
 
 import type { XCollapseItemContext } from '@/components/basic/XCollapseItem.vue'
+
+import { X_COLLAPSE_ITEM_UPDATE_HOOK } from '@/constants'
 
 export interface XCollapseProps<T> {
   sticky?: boolean

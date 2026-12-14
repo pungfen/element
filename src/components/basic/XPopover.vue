@@ -1,8 +1,6 @@
 <script setup lang="tsx">
-import type { PopoverProps } from 'element-plus'
-import type { VNodeChild } from 'vue'
-
-import { ElPopover } from 'element-plus'
+import { ElPopover, type PopoverProps } from 'element-plus'
+import { type VNodeChild } from 'vue'
 
 export type XPopoverProps = PopoverProps
 

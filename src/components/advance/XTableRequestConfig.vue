@@ -1,6 +1,13 @@
 <script setup lang="tsx" generic="U, PT, QR, D extends DefaultRow">
-import type { Ref, VNodeChild } from 'vue'
-
+import {
+  createEventHook,
+  useArrayFilter,
+  useArrayMap,
+  useArrayReduce,
+  useDebounceFn,
+  useElementSize,
+} from '@vueuse/core'
+import { moveArrayElement, useSortable } from '@vueuse/integrations/useSortable'
 import {
   ElFormItem,
   ElPopover,
@@ -10,7 +17,18 @@ import {
   ElText,
   useLocale,
 } from 'element-plus'
+import {
+  computed,
+  inject,
+  nextTick,
+  provide,
+  type Ref,
+  ref,
+  type VNodeChild,
+} from 'vue'
 import { type ComponentExposed } from 'vue-component-type-helpers'
+import IEpRank from '~icons/ep/rank'
+import IEpSetting from '~icons/ep/setting'
 
 import type { Paging, TableColumnField } from '@/types'
 
@@ -27,6 +45,10 @@ import {
   type XTableEvents,
   type XTableProps,
 } from '@/basic'
+import {
+  X_LOCALE_CONFIG,
+  X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK,
+} from '@/constants'
 
 export interface XTableRequestConfigColumnsProps<QR, D> extends Omit<
   XTableRequestColumnsProps<D>,
@@ -99,6 +121,10 @@ const reset = useDebounceFn(async () => {
   search()
 })
 
+const tableRequestQueryUpdateHook = createEventHook()
+provide(X_TABLE_REQUEST_CONFIG_QUERY_UPDATE_HOOK, tableRequestQueryUpdateHook)
+tableRequestQueryUpdateHook.on(() => search())
+
 const { data: fieldsData, loading, update } = fields()
 const visibleColumns = useArrayFilter(fieldsData, (it) => it.visible)
 
@@ -144,7 +170,7 @@ const locale = inject(X_LOCALE_CONFIG, undefined)
 const { t } = useLocale(locale)
 
 const table = ref<ComponentExposed<typeof XTable> | null>()
-const container = useTemplateRef('container')
+const container = ref<HTMLDivElement | null>()
 const size = useElementSize(container)
 
 const Q = () => (

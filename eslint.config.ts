@@ -1,5 +1,5 @@
 import stylistic from '@stylistic/eslint-plugin'
-import pluginVitest from '@vitest/eslint-plugin'
+import vitest from '@vitest/eslint-plugin'
 import { vueTsConfigs, withVueTs } from '@vue/eslint-config-typescript'
 import prettier from 'eslint-config-prettier/flat'
 import perfectionist from 'eslint-plugin-perfectionist'
@@ -21,7 +21,7 @@ export default withVueTs(
   stylistic.configs.recommended,
   perfectionist.configs['recommended-natural'],
   prettier,
-  pluginVitest.configs.recommended,
+  vitest.configs.recommended,
 
   {
     rules: {
@@ -40,5 +40,4 @@ export default withVueTs(
       ],
     },
   },
-
 )

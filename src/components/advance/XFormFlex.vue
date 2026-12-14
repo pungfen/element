@@ -1,5 +1,6 @@
 <script setup lang="tsx" generic="D extends object">
 import { ElScrollbar } from 'element-plus'
+import { useTemplateRef } from 'vue'
 
 import { XForm, type XFormProps } from '@/basic'
 
