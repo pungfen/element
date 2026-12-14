@@ -1,5 +1,11 @@
 ## [0.6.6](https://github.com/pungfen/element/compare/v0.6.5...v0.6.6) (2026-06-26)
 
+## 1.0.2
+
+### Patch Changes
+
+- 7a36641: fix `XTableRequest` query update hook
+
 ## 1.0.1
 
 ### Patch Changes
